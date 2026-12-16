@@ -1,7 +1,8 @@
 """Segment 4: fractals are folds, repeated. For a general audience.
 
 1. A sheet coloured by its orbit traps (closest approach to each axis) is
-   folded like paper, brightening as folds pull it in: mirror (box fold),
+   folded like paper, brightening as folds pull it in, with reference dots
+   riding on it to follow: mirror (box fold),
    inside out (sphere fold), scale up (and add back where each point started).
    Each fold drops a card into a recipe bar. Then a second, faster round.
 2. The real 2D Mandelbox for 1..12 rounds: detail appears with every repeat.
@@ -83,6 +84,45 @@ BG_RGB = np.array([0.055, 0.063, 0.08])
 CONTOUR = np.array([0.25, 0.45, 0.45]) * 0.5
 
 
+def mandelbox_rounds(x0, y0, rounds, scale=2.0):
+    """The Mandelbox (box fold, sphere fold, scale) for a fractional number of rounds:
+    the whole rounds, then the next one partway, its mirror, inside out and scale up
+    each eased in over a third of the fraction, as the sheet does them. Continuous in
+    rounds, so the shape can morph from one round to the next. Returns d, tx, ty."""
+    whole = int(np.floor(rounds + 1e-9))
+    frac = rounds - whole
+    d, tx, ty = None, np.abs(x0), np.abs(y0)
+    x, y, w = x0.copy(), y0.copy(), np.ones_like(x0)
+    for _ in range(whole):
+        x, y, w = box_fold(x, y, w)
+        x, y, w = sphere_fold(x, y, w)
+        x, y, w = x * scale + x0, y * scale + y0, w * abs(scale) + 1
+        tx, ty = np.minimum(tx, np.abs(x)), np.minimum(ty, np.abs(y))
+    if frac > 0:
+        ease = lambda u: (lambda c: c * c * (3 - 2 * c))(np.clip(u, 0, 1))
+        a, b, c = ease(3 * frac), ease(3 * frac - 1), ease(3 * frac - 2)
+        fx, fy, _ = box_fold(x, y, w)
+        x, y = x + (fx - x) * a, y + (fy - y) * a
+        sx, sy, sw = sphere_fold(x, y, w)
+        x, y, w = x + (sx - x) * b, y + (sy - y) * b, w + (sw - w) * b
+        x, y, w = x + (x * (scale - 1) + x0) * c, y + (y * (scale - 1) + y0) * c, w + (w * (abs(scale) - 1) + 1) * c
+        # The traps take the new round in as it scales, so a whole round matches exactly.
+        tx = tx + (np.minimum(tx, np.abs(x)) - tx) * c
+        ty = ty + (np.minimum(ty, np.abs(y)) - ty) * c
+    return sd_box(x, y, 6.0) / w, tx, ty
+
+
+def shade(d, tx, ty, half, n, ss):
+    """Rock coloured by the traps, the outside dark with faint distance contours; RGBA."""
+    rock = trap_colours(tx, ty)
+    period = 2 * half / n * 40
+    dist = np.maximum(d, 0)
+    band = (np.abs((dist / period) % 1 - 0.5) > 0.47) * np.exp(-dist / (period * 6))
+    rgb = np.where((d < 0)[..., None], rock, BG_RGB + band[..., None] * CONTOUR)
+    rgb = rgb.reshape(n, ss, n, ss, 3).mean((1, 3))
+    return np.concatenate([np.clip(rgb, 0, 1) * 255, np.full((n, n, 1), 255)], -1).astype(np.uint8)
+
+
 def fractal_image(key, rounds, folds, scale, half, n=900, ss=2):
     """RGBA uint8, cached on disk under media/folds_cache."""
     path = CACHE / f"{key}_{rounds}_{n}_axes2.npy"
@@ -90,13 +130,7 @@ def fractal_image(key, rounds, folds, scale, half, n=900, ss=2):
         return np.load(path)
     y, x = np.mgrid[half:-half:n * ss * 1j, -half:half:n * ss * 1j]
     d, tx, ty = mandelbox(x, y, rounds, folds, scale, axes=True)
-    rock = trap_colours(tx, ty)
-    period = 2 * half / n * 40
-    dist = np.maximum(d, 0)
-    band = (np.abs((dist / period) % 1 - 0.5) > 0.47) * np.exp(-dist / (period * 6))
-    rgb = np.where((d < 0)[..., None], rock, BG_RGB + band[..., None] * CONTOUR)
-    rgb = rgb.reshape(n, ss, n, ss, 3).mean((1, 3))
-    out = np.concatenate([np.clip(rgb, 0, 1) * 255, np.full((n, n, 1), 255)], -1).astype(np.uint8)
+    out = shade(d, tx, ty, half, n, ss)
     CACHE.mkdir(parents=True, exist_ok=True)
     np.save(path, out)
     return out
@@ -117,8 +151,26 @@ class Sheet:
         self.x0, self.y0 = x.ravel(), y.ravel()
         self.x, self.y = self.x0.copy(), self.y0.copy()
         self.tx, self.ty = np.abs(self.x0), np.abs(self.y0)
+        # Reference dots riding on the sheet, every half unit: points to follow through a fold.
+        lattice = np.round(np.linspace(0, n - 1, int(round(2 * half / 0.5)) + 1)).astype(int)
+        self.dots = (lattice[:, None] * n + lattice[None, :]).ravel()
+        self.dot_fill = self.disc(3.2)
+        self.dot_rim = self.disc(4.6)
         self.mob = ImageMobject(self.draw(1.0, 0.0)).set_height(config.frame_height)
         self.mob.set_resampling_algorithm(RESAMPLING_ALGORITHMS["linear"])
+
+    @staticmethod
+    def disc(radius):
+        r = int(np.ceil(radius))
+        oy, ox = np.mgrid[-r:r + 1, -r:r + 1]
+        keep = ox ** 2 + oy ** 2 <= radius ** 2
+        return oy[keep], ox[keep]
+
+    def stamp(self, img, px, py, offsets, rgba):
+        for dy, dx in zip(*offsets):
+            qx, qy = px + dx, py + dy
+            ok = (qx >= 0) & (qx < self.W) & (qy >= 0) & (qy < self.H)
+            img[qy[ok], qx[ok]] = rgba
 
     def draw(self, k, oy):
         """Where folds stack layers, each pixel shows the one with the lowest traps: the
@@ -133,6 +185,12 @@ class Sheet:
             ok = (qx >= 0) & (qx < self.W) & (qy >= 0) & (qy < self.H)
             img[qy[ok], qx[ok], :3] = rgb[ok]                        # later (lower traps) overwrite
             img[qy[ok], qx[ok], 3] = 255
+        # The reference dots on top: light with a dark rim, to read on glow and plate alike.
+        d = self.dots
+        dx = np.round(self.W / 2 + self.x[d] * k * self.PX).astype(np.int64)
+        dy = np.round(self.H / 2 - (self.y[d] * k + oy) * self.PX).astype(np.int64)
+        self.stamp(img, dx, dy, self.dot_rim, (14, 16, 20, 255))
+        self.stamp(img, dx, dy, self.dot_fill, (232, 236, 240, 255))
         return img
 
 
@@ -237,22 +295,41 @@ class Folds(Scene):
         animate_points(inside_out, 0.7)
         animate_points(scale_up, 0.9, extra=[k.animate.set_value(0.47)])
 
-        # 2. Repeat for real: the 2D Mandelbox, round by round.
+        # 2. Repeat for real: the 2D Mandelbox, morphing round by round (each pixel's
+        # point taken through whole rounds, then the next one partway).
         side = 14.0 * 0.47                         # the image spans -7..7 fractal units
         folds = [box_fold, sphere_fold]
-        frames = [ImageMobject(fractal_image("mandelbox", n, folds, 2.0, 7.0))
-                  .set_height(side).move_to([0, oy, 0]) for n in range(1, 13)]
-        count = Text("× 2", font_size=30, color=LABEL).move_to(repeat)
-        self.play(FadeOut(sheet.mob), FadeIn(frames[1]), run_time=0.8)
+        res = 800
+        gy, gx = np.mgrid[7.0:-7.0:res * 1j, -7.0:7.0:res * 1j]
+        rounds = ValueTracker(2.0)
+
+        def fractal_at(r):
+            return shade(*mandelbox_rounds(gx, gy, r), 7.0, res, 1)
+
+        live = ImageMobject(fractal_at(2.0)).set_height(side).move_to([0, oy, 0])
+        count = Text("× 2", font_size=30, color=LABEL).move_to(repeat, aligned_edge=LEFT)
+        self.play(FadeOut(sheet.mob), FadeIn(live), run_time=0.8)
         self.remove(repeat)
         self.add(count)
-        shown = frames[1]
-        for n in range(3, 13):
-            nxt = frames[n - 1]
-            new_count = Text(f"× {n}", font_size=30, color=LABEL).move_to(repeat, aligned_edge=LEFT)
-            self.play(FadeIn(nxt), FadeOut(shown), Transform(count, new_count),
-                      run_time=0.55 if n < 8 else 0.35)
-            shown = nxt
+
+        def morph(mob):
+            mob.pixel_array = fractal_at(rounds.get_value())
+
+        def recount(mob):
+            n = int(np.ceil(rounds.get_value() - 1e-6))
+            if mob.text != f"× {n}":
+                mob.become(Text(f"× {n}", font_size=30, color=LABEL).move_to(repeat, aligned_edge=LEFT))
+                mob.text = f"× {n}"
+        count.text = "× 2"
+        live.add_updater(morph)
+        count.add_updater(recount)
+        # Early rounds slowly (most changes), later ones quicker.
+        self.play(rounds.animate.set_value(12.0), run_time=6.5, rate_func=lambda t: t ** 1.5)
+        live.clear_updaters()
+        count.clear_updaters()
+        shown = ImageMobject(fractal_image("mandelbox", 12, folds, 2.0, 7.0)).set_height(side).move_to(live)
+        self.add(shown)
+        self.remove(live)                          # the sharper cached round 12 for the hold
         self.wait(1.0)
 
         # 3. Mix and match.
