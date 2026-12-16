@@ -14,7 +14,7 @@ from the current renders.
 | 4 | Folds into fractals | 0:24 | Folds, 26 s | Optional: Godot clip editing folds live |
 | 5 | 2021 prototype to an engine-agnostic core | 0:28 | EngineCore, 16 s | Prototype footage, ~10 s (recut from LatentSpaceAnimation demo0) |
 | 6 | The blending pitfall | 0:34 | Blending, 26 s | Godot blend seam before/after, ~8-10 s: one path rendered with region_levels 0 (smooth) and 3 (sliced), normal and step-count views |
-| 7 | Realistic terrain | 0:44 | Erosion time-lapse, 13 s; RiversJulia, 18 s | GAN tiles, ~10 s (recut from demo0) |
+| 7 | Realistic terrain | 0:44 | CubeSphere, 6 s (under "my prototype had a neural network", leading into the GAN tiles); erosion time-lapse, 13 s; RiversJulia, 18 s | GAN tiles, ~10 s (recut from demo0) |
 | 8 | Meshing for physics; hybrid rendering | 0:29 | SurfaceNets, 20 s | Godot digging with the collision mesh visible, ~6-8 s; hybrid rendering comparison (depth mesh vs plain raymarching, frame time on screen), ~6-8 s |
 | 9 | Close | 0:08 | | Planet from orbit, ~8 s (check footage/godot/test_orbit.mp4) |
 
