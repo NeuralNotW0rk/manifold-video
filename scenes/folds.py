@@ -1,6 +1,7 @@
 """Segment 4: fractals are folds, repeated. For a general audience.
 
-1. A checkered sheet of points is folded like paper: mirror (box fold),
+1. A sheet coloured by its orbit traps (closest approach to each axis) is
+   folded like paper, brightening as folds pull it in: mirror (box fold),
    inside out (sphere fold), scale up (and add back where each point started).
    Each fold drops a card into a recipe bar. Then a second, faster round.
 2. The real 2D Mandelbox for 1..12 rounds: detail appears with every repeat.
@@ -47,16 +48,33 @@ def sd_box(x, y, h):
     return np.hypot(np.maximum(qx, 0), np.maximum(qy, 0)) + np.minimum(np.maximum(qx, qy), 0)
 
 
-def mandelbox(x0, y0, rounds, folds, scale):
-    """Distance to the shape and an orbit trap (closest approach to the centre)."""
+def mandelbox(x0, y0, rounds, folds, scale, axes=False):
+    """Distance to the shape and an orbit trap: the closest approach to the centre, or
+    with axes, to each axis (min |x| and min |y|) as two traps."""
     x, y, w = x0.copy(), y0.copy(), np.ones_like(x0)
     trap = np.full_like(x0, 1e9)
+    tx, ty = np.abs(x0), np.abs(y0)
     for _ in range(rounds):
         for f in folds:
             x, y, w = f(x, y, w)
         x, y, w = x * scale + x0, y * scale + y0, w * abs(scale) + 1  # scale, add back
         trap = np.minimum(trap, np.hypot(x, y))
-    return sd_box(x, y, 6.0) / w, trap
+        tx, ty = np.minimum(tx, np.abs(x)), np.minimum(ty, np.abs(y))
+    d = sd_box(x, y, 6.0) / w
+    return (d, tx, ty) if axes else (d, trap)
+
+
+# Two orbit traps, two colours: how near each axis a point's orbit came.
+TRAP_BASE = np.array([0.16, 0.17, 0.21])
+TRAP_X = np.array([0.16, 0.40, 0.42])     # teal: came near the y axis (small |x|)
+TRAP_Y = np.array([0.52, 0.37, 0.17])     # sand: came near the x axis (small |y|)
+TRAP_FALLOFF = 0.3                        # how near counts: glow falls off over this distance
+
+
+def trap_colours(tx, ty):
+    u = np.exp(-tx / TRAP_FALLOFF)[..., None]
+    v = np.exp(-ty / TRAP_FALLOFF)[..., None]
+    return np.clip(TRAP_BASE + u * TRAP_X + v * TRAP_Y, 0, 1)
 
 
 # Rendering the fractal as an image ---------------------------------------------
@@ -67,14 +85,12 @@ CONTOUR = np.array([0.25, 0.45, 0.45]) * 0.5
 
 def fractal_image(key, rounds, folds, scale, half, n=900, ss=2):
     """RGBA uint8, cached on disk under media/folds_cache."""
-    path = CACHE / f"{key}_{rounds}_{n}.npy"
+    path = CACHE / f"{key}_{rounds}_{n}_axes2.npy"
     if path.exists():
         return np.load(path)
     y, x = np.mgrid[half:-half:n * ss * 1j, -half:half:n * ss * 1j]
-    d, trap = mandelbox(x, y, rounds, folds, scale)
-    t = np.clip(np.log1p(trap) / 2.2, 0, 1)[..., None]
-    a, b, c = ROCK
-    rock = np.where(t < 0.5, a + (b - a) * (t * 2), b + (c - b) * ((t - 0.5) * 2))
+    d, tx, ty = mandelbox(x, y, rounds, folds, scale, axes=True)
+    rock = trap_colours(tx, ty)
     period = 2 * half / n * 40
     dist = np.maximum(d, 0)
     band = (np.abs((dist / period) % 1 - 0.5) > 0.47) * np.exp(-dist / (period * 6))
@@ -86,38 +102,37 @@ def fractal_image(key, rounds, folds, scale, half, n=900, ss=2):
     return out
 
 
-# A sheet of points drawn as an image (thousands of Dots would be too slow) ----------
-class PointSheet:
+# A solid sheet, drawn as an image, coloured by its orbit traps -----------------------
+class Sheet:
+    """Paper whose every point is coloured by its orbit traps: the closest it has come
+    to each axis so far, teal for the y axis and sand for the x axis. Unfolded, that's a
+    glowing cross on a dark plate; each fold that pulls a point nearer an axis brightens it,
+    which is how the Mandelbox images after it are coloured. Where folds stack layers,
+    the lowest traps show."""
     W, H = 1600, 900                      # canvas pixels covering the whole frame
     PX = W / config.frame_width           # pixels per scene unit
 
-    def __init__(self, n=90, half=3.0, radius=3.2):
+    def __init__(self, n=1800, half=3.0):
         y, x = np.mgrid[half:-half:n * 1j, -half:half:n * 1j]
         self.x0, self.y0 = x.ravel(), y.ravel()
         self.x, self.y = self.x0.copy(), self.y0.copy()
-        # Checkered paper, teal on the left to sand on the right.
-        u = (self.x0 + half) / (2 * half)
-        base = np.outer(1 - u, color_to_rgb("#5fb3b3")) + np.outer(u, color_to_rgb("#d0a85c"))
-        check = ((np.floor(self.x0 * 2) + np.floor(self.y0 * 2)) % 2)[:, None]
-        self.rgb = (base * (0.62 + 0.38 * check) * 255).astype(np.uint8)
-        r = int(np.ceil(radius))
-        oy, ox = np.mgrid[-r:r + 1, -r:r + 1]
-        keep = ox ** 2 + oy ** 2 <= radius ** 2
-        self.off = np.stack([oy[keep], ox[keep]], 1)
+        self.tx, self.ty = np.abs(self.x0), np.abs(self.y0)
         self.mob = ImageMobject(self.draw(1.0, 0.0)).set_height(config.frame_height)
         self.mob.set_resampling_algorithm(RESAMPLING_ALGORITHMS["linear"])
 
-    def draw(self, k, oy, x=None, y=None):
-        x = self.x if x is None else x
-        y = self.y if y is None else y
+    def draw(self, k, oy):
+        """Where folds stack layers, each pixel shows the one with the lowest traps: the
+        nearest any of them came to the axes (samples drawn highest traps first)."""
+        o = np.argsort(-(self.tx + self.ty))
+        rgb = (trap_colours(self.tx[o], self.ty[o]) * 255).astype(np.uint8)
+        px = np.round(self.W / 2 + self.x[o] * k * self.PX).astype(np.int64)
+        py = np.round(self.H / 2 - (self.y[o] * k + oy) * self.PX).astype(np.int64)
         img = np.zeros((self.H, self.W, 4), np.uint8)
-        cx = np.round(self.W / 2 + x * k * self.PX).astype(int)
-        cy = np.round(self.H / 2 - (y * k + oy) * self.PX).astype(int)
-        for dy, dx in self.off:
-            px, py = cx + dx, cy + dy
-            ok = (px >= 0) & (px < self.W) & (py >= 0) & (py < self.H)
-            img[py[ok], px[ok], :3] = self.rgb[ok]
-            img[py[ok], px[ok], 3] = 255
+        for dy, dx in ((1, 1), (1, 0), (0, 1), (0, 0)):              # 2x2 each, so stretched paper has no gaps
+            qx, qy = px + dx, py + dy
+            ok = (qx >= 0) & (qx < self.W) & (qy >= 0) & (qy < self.H)
+            img[qy[ok], qx[ok], :3] = rgb[ok]                        # later (lower traps) overwrite
+            img[qy[ok], qx[ok], 3] = 255
         return img
 
 
@@ -133,7 +148,7 @@ class Folds(Scene):
     SHEET_Y = -0.45          # centre of the working area, under the recipe bar
 
     def construct(self):
-        sheet = PointSheet()
+        sheet = Sheet()
         k = ValueTracker(1.25)                     # scene units per fractal unit
         oy = self.SHEET_Y
 
@@ -159,12 +174,15 @@ class Folds(Scene):
             return FadeIn(c, shift=0.2 * DOWN)
 
         def animate_points(target, run_time, extra=()):
-            """Move every point from where it is to target(t) for t in 0..1."""
-            sx, sy = sheet.x.copy(), sheet.y.copy()
+            """Move every sample from where it is to target(t) for t in 0..1."""
+            sx, sy, tx0, ty0 = sheet.x.copy(), sheet.y.copy(), sheet.tx.copy(), sheet.ty.copy()
             t = ValueTracker(0)
 
             def upd(mob):
                 sheet.x, sheet.y = target(sx, sy, t.get_value())
+                # The traps: the closest each point has come to each axis, as it goes.
+                sheet.tx = np.minimum(tx0, np.abs(sheet.x))
+                sheet.ty = np.minimum(ty0, np.abs(sheet.y))
                 redraw(mob)
 
             sheet.mob.add_updater(upd)
