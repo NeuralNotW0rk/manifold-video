@@ -133,32 +133,38 @@ def julia_pixels(zoom, centre=ALPHA, half0=1.5, iters=400):
 
 
 # Random branching ---------------------------------------------------------------
-# A stochastic L-system, roughly F -> F[+F]F with random angles, lengths and sides
-# and a wiggle in every stem: each stem carries on as a long main branch and puts
-# out one shorter side branch, as rivers take in tributaries. Grown on demand, each
-# branch drawing its randomness from its own seed, so the pattern is the same at
-# every zoom and new branches keep appearing.
-BRANCH_ROOT = (np.array([0.0, -1.3]), np.pi / 2, 0.55)     # start, heading, first stem length
+# A stochastic L-system, roughly F -> F[+F]F with random angles, lengths and sides,
+# styled after lightning: each stem zigzags in sharp kinks about its heading,
+# carries on as a long main channel and sometimes forks off a shorter side channel.
+# Grown on demand, each branch drawing its randomness from its own seed, so the
+# pattern is the same at every zoom and new forks keep appearing.
+BRANCH_ROOT = (np.array([0.0, 1.3]), -np.pi / 2, 0.55)     # start, heading (striking down), first stem
 BRANCH_REACH = 4.5                                           # a subtree stays within this * its stem
+ZIGS = 6                                                     # kinks per stem
+ZIG = 0.58                                                   # how far each kink swings off the heading
+FORK = 0.7                                                   # chance a stem forks
 
 
 def branch_genes(seed):
     """One stem's random choices: its wiggles, then (turn, length ratio) for the
     main branch and the side branch."""
     rng = random.Random(seed)
-    wiggles = [rng.gauss(0, 0.2) for _ in range(4)]
+    wiggles = [rng.gauss(0, ZIG) for _ in range(ZIGS)]
     side = rng.choice((-1, 1))
-    return wiggles, ((side * -rng.uniform(0.05, 0.3), rng.uniform(0.66, 0.76)),
-                     (side * rng.uniform(0.6, 1.1), rng.uniform(0.4, 0.52)))
+    main = (side * -rng.uniform(0.0, 0.25) + rng.gauss(0, 0.12), rng.uniform(0.68, 0.8))
+    if rng.random() > FORK:
+        return wiggles, (main,)
+    return wiggles, (main, (side * rng.uniform(0.35, 0.85), rng.uniform(0.38, 0.55)))
 
 
 def stem(start, heading, length, wiggles):
-    """A stem as points: a few equal steps, each turning a little."""
-    pts, h = [start], heading
+    """A stem as points: equal steps, each kinked off the heading (not turning it),
+    so the stem zigzags but keeps its course."""
+    pts = [start]
     for w in wiggles:
-        h += w
-        pts.append(pts[-1] + length / len(wiggles) * np.array([np.cos(h), np.sin(h)]))
-    return pts, h
+        a = heading + w
+        pts.append(pts[-1] + length / len(wiggles) * np.array([np.cos(a), np.sin(a)]))
+    return pts, heading
 
 
 def branch_target(depth=40, seed=1):
@@ -168,7 +174,7 @@ def branch_target(depth=40, seed=1):
     for level in range(depth):
         wiggles, kids = branch_genes(s)
         pts, h = stem(p, h, l, wiggles)
-        k = 1 if level % 3 == 2 else 0
+        k = 1 if level % 3 == 2 and len(kids) > 1 else 0
         turn, ratio = kids[k]
         p, h, l, s = pts[-1], h + turn, l * ratio, s * 2 + k + 1
     return p
@@ -211,17 +217,19 @@ def branch_pixels(zoom, ss=2):
             return                                   # too small to see, or all out of view
         wiggles, kids = branch_genes(seed)
         pts, end_h = stem(p, h, l, wiggles)
-        width = int(np.clip(l * scale * 0.03, 1, 6 * ss))
+        width = int(np.clip(l * scale * 0.02, 1, 5 * ss))
         draw.line([(float((x - centre[0]) * scale + n / 2), float(n / 2 - (y - centre[1]) * scale))
-                   for x, y in pts], fill=255, width=width, joint="curve")
+                   for x, y in pts], fill=255, width=width)
         for k, (turn, ratio) in enumerate(kids):
             grow(pts[-1], end_h + turn, l * ratio, seed * 2 + k + 1)
 
     grow(*BRANCH_ROOT, 1)
     core = core.filter(ImageFilter.GaussianBlur(0.6 * ss))
     halo = core.filter(ImageFilter.GaussianBlur(7 * ss))
-    glow = (np.asarray(core).astype(float) + 0.45 * np.asarray(halo)) / 255
-    img = (np.clip(np.array([0.045, 0.05, 0.06]) + glow[..., None] * BLUE, 0, 1) * 255).astype(np.uint8)
+    hot, glow = np.asarray(core).astype(float) / 255, np.asarray(halo).astype(float) / 255
+    # A white-hot core in a blue glow, like the Julia set's but hotter.
+    img = np.array([0.045, 0.05, 0.06]) + hot[..., None] * (0.55 * BLUE + 0.45) + 0.7 * glow[..., None] * BLUE
+    img = (np.clip(img, 0, 1) * 255).astype(np.uint8)
     return rgba(np.asarray(Image.fromarray(img).resize((N, N), Image.Resampling.LANCZOS)))
 
 
