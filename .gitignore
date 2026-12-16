@@ -14,3 +14,4 @@ out/
 *.srt
 !script/*.srt
 footage/**/*.meta.json
+footage/erosion/f*/
