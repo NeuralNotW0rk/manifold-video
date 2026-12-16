@@ -16,9 +16,6 @@ RAY = "#f2c14e"
 SAFE = "#5fb3b3"
 LABEL = "#d8dee9"
 DIM = "#4c566a"
-SKY_TOP = np.array([0.45, 0.62, 0.85])
-SKY_LOW = np.array([0.80, 0.86, 0.92])
-LIGHT = np.array([-0.5, 1.0, 0.0]) / np.linalg.norm([-0.5, 1.0])
 
 config.background_color = BG
 
@@ -103,12 +100,8 @@ def march(origin, direction, eps=0.03, max_t=14.0, max_steps=80):
 
 
 def shade(origin, direction, pts, hit):
-    if hit is None:
-        k = np.clip((direction[1] + 0.3) / 0.8, 0, 1)
-        return rgb_to_color(SKY_LOW * (1 - k) + SKY_TOP * k)
-    base = color_to_rgb(SHAPES[hit].colour)
-    lam = max(np.dot(normal(pts[-1]), LIGHT), 0.0)
-    return rgb_to_color(np.clip(base * (0.35 + 0.9 * lam), 0, 1))
+    """A miss is the empty background; a hit is the surface's flat colour, as drawn."""
+    return BG if hit is None else SHAPES[hit].colour
 
 
 # The scene -------------------------------------------------------------------
