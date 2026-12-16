@@ -91,7 +91,7 @@ def orbit(x0, y0, rounds, scale=2.0):
     number of rounds: the whole rounds, then the next one partway, its mirror, inside
     out and scale up each eased in over a third of the fraction. Continuous in rounds,
     so it can be animated. Returns x, y, w (the scale tracker) and the traps tx, ty
-    (closest approach to each axis, each step's eased in as the step is)."""
+    (closest approach to each axis, taken where the points are as they move)."""
     whole = int(np.floor(rounds + 1e-9))
     frac = rounds - whole
     tx, ty = np.abs(x0), np.abs(y0)
@@ -109,15 +109,18 @@ def orbit(x0, y0, rounds, scale=2.0):
     if frac > 0:
         ease = lambda u: (lambda c: c * c * (3 - 2 * c))(np.clip(u, 0, 1))
         a, b, c = ease(3 * frac), ease(3 * frac - 1), ease(3 * frac - 2)
+        # The traps see where the points are now, partway along each step, so the
+        # colours travel with the points instead of fading in; at a whole round this
+        # is the end point, the same rule as above.
         fx, fy, _ = box_fold(x, y, w)
-        tx, ty = take(tx, ty, fx, fy, a)
         x, y = x + (fx - x) * a, y + (fy - y) * a
+        tx, ty = take(tx, ty, x, y, 1.0)
         sx, sy, sw = sphere_fold(x, y, w)
-        tx, ty = take(tx, ty, sx, sy, b)
         x, y, w = x + (sx - x) * b, y + (sy - y) * b, w + (sw - w) * b
+        tx, ty = take(tx, ty, x, y, 1.0)
         ex, ey = x * scale + x0, y * scale + y0
-        tx, ty = take(tx, ty, ex, ey, c)
         x, y, w = x + (ex - x) * c, y + (ey - y) * c, w + (w * (abs(scale) - 1) + 1) * c
+        tx, ty = take(tx, ty, x, y, 1.0)
     return x, y, w, tx, ty
 
 
