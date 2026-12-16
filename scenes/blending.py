@@ -18,6 +18,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import blend_world as bw  # noqa: E402
+from folds import ROCK  # noqa: E402
 
 BG = "#0e1014"
 LABEL = "#d8dee9"
@@ -26,7 +27,6 @@ SAFE = "#5fb3b3"
 BAD = "#e06c75"
 GOOD = "#a3be8c"
 PLANET_RGB = color_to_rgb("#6b7f68")
-FRACTAL_RGB = color_to_rgb("#7a6a8f")
 BG_RGB = color_to_rgb(BG)
 
 config.background_color = BG
@@ -39,33 +39,44 @@ class Canvas:
         self.W, self.H = int(1422 * scale), int(800 * scale)
         hw, hh = config.frame_width / 2, config.frame_height / 2
         self.Y, self.X = np.mgrid[hh:-hh:self.H * 1j, -hw:hw:self.W * 1j]
+        # Both worlds once: every blend of them is a mix of these.
+        self.p = bw.planet(self.X, self.Y)
+        self.f, trap = bw.fractal_and_trap(self.X, self.Y)
+        t = np.clip(np.log1p(trap) / 2.2, 0, 1)[..., None]     # as the folds scene colours it
+        a, b, c = ROCK
+        self.fractal_rgb = np.where(t < 0.5, a + (b - a) * (t * 2), b + (c - b) * ((t - 0.5) * 2))
+
+    def mix(self, w):
+        return (1 - w) * self.p + w * self.f
 
     def world(self, f, w):
-        """Rock tinted planet-to-fractal by w, with a light rim on the surface."""
+        """Hill green blending into the fractal's rock by w, with a light rim on the surface."""
         rock = f < 0
         rgb = np.where(rock[..., None],
-                       (1 - w)[..., None] * PLANET_RGB + w[..., None] * FRACTAL_RGB, BG_RGB)
+                       (1 - w)[..., None] * PLANET_RGB + w[..., None] * self.fractal_rgb, BG_RGB)
         rim = rock & ~(np.roll(rock, 1, 0) & np.roll(rock, -1, 0) & np.roll(rock, 1, 1)
                        & np.roll(rock, -1, 1))
         rgb = np.where(rim[..., None], np.minimum(rgb * 1.6 + 0.08, 1), rgb)
         return np.concatenate([rgb * 255, np.full((self.H, self.W, 1), 255.0)], -1).astype(np.uint8)
 
     def blended(self, width):
-        return self.world(bw.blended(self.X, self.Y, width), bw.weight(self.X, width=width))
+        w = bw.weight(self.X, width=width)
+        return self.world(self.mix(w), w)
 
     def sliced(self):
-        return self.world(bw.sliced(self.X, self.Y), bw.sliced_weight(self.X))
+        w = bw.sliced_weight(self.X)
+        return self.world(self.mix(w), w)
 
     def overlap(self, centre, radius):
         """Red where a circle covers rock: the part of the 'safe' circle that isn't."""
         inside = (np.hypot(self.X - centre[0], self.Y - centre[1]) < radius) \
-            & (bw.blended(self.X, self.Y) < 0)
+            & (self.mix(bw.weight(self.X)) < 0)
         out = np.zeros((self.H, self.W, 4), np.uint8)
         out[inside] = [*(np.array(color_to_rgb(BAD)) * 255).astype(int), 190]
         return out
 
     def nearest_rock(self, p):
-        return float(np.min(np.hypot(self.X - p[0], self.Y - p[1])[bw.blended(self.X, self.Y) < 0]))
+        return float(np.min(np.hypot(self.X - p[0], self.Y - p[1])[self.mix(bw.weight(self.X)) < 0]))
 
 
 def image(pixels):
@@ -77,9 +88,11 @@ def P(p):
 
 
 class Blending(MovingCameraScene):
-    O = np.array([-4.12, 1.54])               # camera; the ray passes the worst point
-    DIR = np.array([0.954, -0.3]) / np.linalg.norm([0.954, -0.3])
-    ZOOM_W, ZOOM_C = 9.6, np.array([-0.6, -0.35, 0.0])
+    # Camera: the ray skims past the seam, high up the fractal's wall, where the
+    # blend's answer lies worst (found by search: its second step tunnels).
+    O = np.array([-4.91, 2.44])
+    DIR = np.array([np.cos(np.radians(-11.2)), np.sin(np.radians(-11.2))])
+    ZOOM_W, ZOOM_C = 9.6, np.array([-1.1, 0.05, 0.0])
 
     def construct(self):
         fast, sharp = Canvas(1.0), Canvas(2.0)    # sharp: still crisp once zoomed in
@@ -90,6 +103,7 @@ class Blending(MovingCameraScene):
         world = image(fast.blended(0.0))
         planet_label = Text("planet", font_size=28, color=LABEL).move_to([-5.0, 3.2, 0])
         fractal_label = Text("fractal", font_size=28, color=LABEL).move_to([5.0, 3.2, 0])
+        fractal_label.add_background_rectangle(color=BG, opacity=0.75, buff=0.08)   # it sits on rock
         self.play(FadeIn(world), FadeIn(planet_label), FadeIn(fractal_label), run_time=1.2)
 
         band = Rectangle(width=0.01, height=config.frame_height, stroke_width=0,
@@ -98,13 +112,13 @@ class Blending(MovingCameraScene):
         world.add_updater(lambda m: setattr(m, "pixel_array", fast.blended(width.get_value())))
         band.add_updater(lambda m: m.stretch_to_fit_width(max(width.get_value(), 0.01)))
         self.add(band)
-        self.play(width.animate.set_value(1.5), FadeIn(band_label), run_time=2.5)
+        self.play(width.animate.set_value(bw.WIDTH), FadeIn(band_label), run_time=2.5)
         world.clear_updaters()
         band.clear_updaters()
         self.wait(0.8)                                            # "it looks fine"
 
         # Swap in the sharp image underneath, then move in on the band.
-        crisp = image(sharp.blended(1.5))
+        crisp = image(sharp.blended(bw.WIDTH))
         self.add(crisp)
         self.bring_to_back(crisp)
         self.remove(world)
@@ -137,7 +151,7 @@ class Blending(MovingCameraScene):
         ring1 = Circle(radius=claim, color=BAD, stroke_width=3).move_to(P(p1))
         red = image(sharp.overlap(p1, claim))
         says = Text(f"says {claim:.1f} m", font_size=int(26 * k), color=BAD)
-        says.next_to(ring1, LEFT, buff=0.1).shift(0.6 * UP)
+        says.next_to(ring1, LEFT, buff=0.1).shift(0.9 * DOWN)            # under the ray, in the air
         honest = Circle(radius=true_d, color=SAFE, stroke_width=3).move_to(P(p1))
         really = Text(f"really {true_d:.1f} m", font_size=int(26 * k), color=SAFE)
         really.next_to(says, DOWN, aligned_edge=RIGHT, buff=0.12)
@@ -155,21 +169,23 @@ class Blending(MovingCameraScene):
         hole = Line(P(inside[0]), P(inside[-1]), color=BAD, stroke_width=8)
         self.play(Create(hole), Flash(hole.get_center(), color=BAD, line_length=0.2,
                                       flash_radius=0.25), run_time=0.6)
-        for i in range(2, len(pts) - 1):
-            s = Line(P(pts[i]), P(pts[i + 1]), color=RAY, stroke_width=4)
-            self.play(Create(s), probe.animate.move_to(P(pts[i + 1])), run_time=0.3)
-            trust.add(s)
+        # Then it wanders about inside, lost: played quickly.
+        rest = [Line(P(pts[i]), P(pts[i + 1]), color=RAY, stroke_width=4) for i in range(2, len(pts) - 1)]
+        if rest:
+            self.play(LaggedStart(*[Create(s) for s in rest], lag_ratio=1.0),
+                      probe.animate.move_to(P(pts[-1])), run_time=min(0.3 * len(rest), 1.5))
+            trust.add(*rest)
         trust.add(ring1, step1, hole, red, says, really, probe)
 
         tally = VGroup()
-        corner = frame.get_corner(UR) + np.array([-0.25, -0.65, 0])
+        corner = frame.get_corner(DL) + np.array([0.3, 1.75, 0])   # open air above the hills
 
         def tally_line(text, colour):
             t = Text(text, font_size=int(24 * k), color=colour)
             if len(tally):
-                t.next_to(tally, DOWN, aligned_edge=RIGHT, buff=0.1)
+                t.next_to(tally, DOWN, aligned_edge=LEFT, buff=0.1)
             else:
-                t.move_to(corner, aligned_edge=UR)
+                t.move_to(corner, aligned_edge=UL)
             tally.add(t)
             return FadeIn(t, shift=0.1 * LEFT)
 

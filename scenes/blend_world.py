@@ -1,11 +1,19 @@
 """The 2D world for the blending scene: a planet side, a fractal side, and the
 ways to join them (hard switch, smooth blend, stepped slices).
 
+The fractal is the folds scene's Mandelbox (box fold, sphere fold, scale 2),
+scaled up into a wall that rises far into the sky beside the low hills: the
+concave corner at the seam, where the two fields disagree most, is where a
+blend's distance answer lies worst (as it did on the real planet). Across the
+band the hills take on the fractal's detail, not just its outline.
+
 Everything works on numpy arrays of x, y so the same code draws the images and
 marches the rays.
 """
 
 import numpy as np
+
+from folds import box_fold, mandelbox, sphere_fold
 
 
 def sd_box(x, y, cx, cy, hx, hy):
@@ -28,20 +36,24 @@ def planet(x, y):
     return d
 
 
+FRACTAL_FOLDS = [box_fold, sphere_fold]
+FRACTAL_SIZE, FRACTAL_CENTRE, FRACTAL_ROUNDS = 2.0, (7.0, -6.0), 6
+WIDTH = 3.5          # the blend band, centred on x = 0
+SLICES = 5
+
+
+def fractal_and_trap(x, y):
+    k, (cx, cy) = FRACTAL_SIZE, FRACTAL_CENTRE
+    d, trap = mandelbox((x - cx) / k, (y - cy) / k, FRACTAL_ROUNDS, FRACTAL_FOLDS, 2.0)
+    return d * k, trap
+
+
 def fractal(x, y):
-    """Blocky towers on the same ground: tall, thin and close together."""
-    d = y - (GROUND - 0.4)
-    for cx, h, hw in [(-6.2, 1.5, 0.35), (-4.9, 2.6, 0.3), (-3.6, 1.2, 0.45), (-2.3, 3.4, 0.3),
-                      (-1.0, 2.0, 0.4), (0.3, 3.8, 0.3), (1.6, 1.6, 0.45), (2.9, 3.0, 0.3),
-                      (4.2, 2.2, 0.4), (5.5, 3.5, 0.3), (6.7, 1.8, 0.4)]:
-        d = np.minimum(d, sd_box(x, y, cx, GROUND + h / 2, hw, h / 2))
-        # A ledge on every other tower.
-        if h > 2.5:
-            d = np.minimum(d, sd_box(x, y, cx + 0.4, GROUND + h * 0.7, 0.45, 0.08))
-    return d
+    """The Mandelbox wall: arches, sphere-cut hollows, filigree."""
+    return fractal_and_trap(x, y)[0]
 
 
-def weight(x, centre=0.0, width=1.5):
+def weight(x, centre=0.0, width=WIDTH):
     """0 on the planet side, 1 on the fractal side, smoothstep across the band."""
     if width <= 1e-6:
         return (x > centre).astype(float)
@@ -49,16 +61,16 @@ def weight(x, centre=0.0, width=1.5):
     return t * t * (3 - 2 * t)
 
 
-def blended(x, y, width=1.5):
+def blended(x, y, width=WIDTH):
     w = weight(x, width=width)
     return (1 - w) * planet(x, y) + w * fractal(x, y)
 
 
-def slice_edges(width=1.5, n=3):
+def slice_edges(width=WIDTH, n=SLICES):
     return np.linspace(-width / 2, width / 2, n + 1)
 
 
-def sliced_weight(x, width=1.5, n=3):
+def sliced_weight(x, width=WIDTH, n=SLICES):
     """Constant mixes, one per slice: (i+1)/(n+1); pure worlds outside the band."""
     edges = slice_edges(width, n)
     w = np.where(x > edges[-1], 1.0, 0.0)
@@ -67,7 +79,7 @@ def sliced_weight(x, width=1.5, n=3):
     return w
 
 
-def sliced(x, y, width=1.5, n=3):
+def sliced(x, y, width=WIDTH, n=SLICES):
     w = sliced_weight(x, width, n)
     return (1 - w) * planet(x, y) + w * fractal(x, y)
 
