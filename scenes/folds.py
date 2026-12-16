@@ -1,8 +1,8 @@
 """Segment 4: fractals are folds, repeated. For a general audience.
 
-1. A sheet coloured by its orbit traps (closest approach to each axis) is
-   folded like paper, brightening as folds pull it in, with reference dots
-   riding on it to follow: mirror (box fold),
+1. The plane, drawn the whole way as the fractal image: every point coloured
+   by its orbit traps (closest approach to each axis) after a fractional
+   number of rounds, with reference dots showing where points go: mirror (box fold),
    inside out (sphere fold), scale up (and add back where each point started).
    Each fold drops a card into a recipe bar. Then a second, faster round.
 2. The real 2D Mandelbox for 1..12 rounds: detail appears with every repeat.
@@ -86,14 +86,15 @@ BG_RGB = np.array([0.055, 0.063, 0.08])
 CONTOUR = np.array([0.25, 0.45, 0.45]) * 0.5
 
 
-def mandelbox_rounds(x0, y0, rounds, scale=2.0):
-    """The Mandelbox (box fold, sphere fold, scale) for a fractional number of rounds:
-    the whole rounds, then the next one partway, its mirror, inside out and scale up
-    each eased in over a third of the fraction, as the sheet does them. Continuous in
-    rounds, so the shape can morph from one round to the next. Returns d, tx, ty."""
+def orbit(x0, y0, rounds, scale=2.0):
+    """Where the Mandelbox (box fold, sphere fold, scale) takes points in a fractional
+    number of rounds: the whole rounds, then the next one partway, its mirror, inside
+    out and scale up each eased in over a third of the fraction. Continuous in rounds,
+    so it can be animated. Returns x, y, w (the scale tracker) and the traps tx, ty
+    (closest approach to each axis, each step's eased in as the step is)."""
     whole = int(np.floor(rounds + 1e-9))
     frac = rounds - whole
-    d, tx, ty = None, np.abs(x0), np.abs(y0)
+    tx, ty = np.abs(x0), np.abs(y0)
     x, y, w = x0.copy(), y0.copy(), np.ones_like(x0)
     def take(tx, ty, ex, ey, amount):
         """Traps updated with a step's end point, eased in by amount (as the sheet does)."""
@@ -117,6 +118,12 @@ def mandelbox_rounds(x0, y0, rounds, scale=2.0):
         ex, ey = x * scale + x0, y * scale + y0
         tx, ty = take(tx, ty, ex, ey, c)
         x, y, w = x + (ex - x) * c, y + (ey - y) * c, w + (w * (abs(scale) - 1) + 1) * c
+    return x, y, w, tx, ty
+
+
+def mandelbox_rounds(x0, y0, rounds, scale=2.0):
+    """The Mandelbox after a fractional number of rounds (orbit()): d, tx, ty."""
+    x, y, w, tx, ty = orbit(x0, y0, rounds, scale)
     return sd_box(x, y, 6.0) / w, tx, ty
 
 
@@ -144,28 +151,22 @@ def fractal_image(key, rounds, folds, scale, half, n=900, ss=2):
     return out
 
 
-# A solid sheet, drawn as an image, coloured by its orbit traps -----------------------
-class Sheet:
-    """Paper whose every point is coloured by its orbit traps: the closest it has come
-    to each axis so far, teal for the y axis and sand for the x axis. Unfolded, that's a
-    glowing cross on a dark plate; each fold that pulls a point nearer an axis brightens it,
-    which is how the Mandelbox images after it are coloured. Where folds stack layers,
-    the lowest traps show."""
+# The plane, drawn as the fractal image the whole way through, with dots ---------------
+class Plane:
+    """Every pixel's point taken through a fractional number of Mandelbox rounds and
+    coloured by its orbit traps (teal near the y axis, sand near the x axis), dark
+    where it has left the box: at 0 rounds a glowing cross on a plate, at 12 the
+    Mandelbox. Over it, a lattice of reference dots shows where points actually go,
+    moved by the same eased steps, so the two always agree."""
     W, H = 1600, 900                      # canvas pixels covering the whole frame
     PX = W / config.frame_width           # pixels per scene unit
 
-    def __init__(self, n=1800, half=3.0):
-        y, x = np.mgrid[half:-half:n * 1j, -half:half:n * 1j]
-        self.x0, self.y0 = x.ravel(), y.ravel()
-        self.x, self.y = self.x0.copy(), self.y0.copy()
-        self.tx, self.ty = np.abs(self.x0), np.abs(self.y0)
-        # Reference dots riding on the sheet, every half unit: points to follow through a fold.
-        lattice = np.round(np.linspace(0, n - 1, int(round(2 * half / 0.5)) + 1)).astype(int)
-        self.dots = (lattice[:, None] * n + lattice[None, :]).ravel()
-        self.dot_fill = self.disc(3.2)
-        self.dot_rim = self.disc(4.6)
-        self.mob = ImageMobject(self.draw(1.0, 0.0)).set_height(config.frame_height)
-        self.mob.set_resampling_algorithm(RESAMPLING_ALGORITHMS["linear"])
+    def __init__(self, half=3.0, spacing=0.5):
+        self.sy, self.sx = np.mgrid[self.H / 2:-self.H / 2:self.H * 1j, -self.W / 2:self.W / 2:self.W * 1j] / self.PX
+        m = int(round(2 * half / spacing)) + 1
+        dy, dx = np.mgrid[half:-half:m * 1j, -half:half:m * 1j]
+        self.dx0, self.dy0 = dx.ravel(), dy.ravel()
+        self.dot_fill, self.dot_rim = self.disc(3.2), self.disc(4.6)
 
     @staticmethod
     def disc(radius):
@@ -174,31 +175,35 @@ class Sheet:
         keep = ox ** 2 + oy ** 2 <= radius ** 2
         return oy[keep], ox[keep]
 
-    def stamp(self, img, px, py, offsets, rgba):
+    def stamp(self, img, px, py, offsets, rgb, alpha):
         for dy, dx in zip(*offsets):
             qx, qy = px + dx, py + dy
             ok = (qx >= 0) & (qx < self.W) & (qy >= 0) & (qy < self.H)
-            img[qy[ok], qx[ok]] = rgba
+            q = img[qy[ok], qx[ok]].astype(float)
+            q[:, :3] = q[:, :3] * (1 - alpha) + np.array(rgb) * alpha
+            q[:, 3] = np.maximum(q[:, 3], 255 * alpha)
+            img[qy[ok], qx[ok]] = q.astype(np.uint8)
 
-    def draw(self, k, oy):
-        """Where folds stack layers, each pixel shows the one with the lowest traps: the
-        nearest any of them came to the axes (samples drawn highest traps first)."""
-        o = np.argsort(-(self.tx + self.ty))
-        rgb = (trap_colours(self.tx[o], self.ty[o]) * 255).astype(np.uint8)
-        px = np.round(self.W / 2 + self.x[o] * k * self.PX).astype(np.int64)
-        py = np.round(self.H / 2 - (self.y[o] * k + oy) * self.PX).astype(np.int64)
+    def draw(self, rounds, k, oy, window, dots):
+        """rounds of folding, k scene units per fractal unit, the plane centred at y = oy,
+        shown out to +-window fractal units; dots the reference dots' opacity."""
+        fx, fy = self.sx / k, (self.sy - oy) / k
+        inside = (np.abs(fx) <= window) & (np.abs(fy) <= window)
         img = np.zeros((self.H, self.W, 4), np.uint8)
-        for dy, dx in ((1, 1), (1, 0), (0, 1), (0, 0)):              # 2x2 each, so stretched paper has no gaps
-            qx, qy = px + dx, py + dy
-            ok = (qx >= 0) & (qx < self.W) & (qy >= 0) & (qy < self.H)
-            img[qy[ok], qx[ok], :3] = rgb[ok]                        # later (lower traps) overwrite
-            img[qy[ok], qx[ok], 3] = 255
-        # The reference dots on top: light with a dark rim, to read on glow and plate alike.
-        d = self.dots
-        dx = np.round(self.W / 2 + self.x[d] * k * self.PX).astype(np.int64)
-        dy = np.round(self.H / 2 - (self.y[d] * k + oy) * self.PX).astype(np.int64)
-        self.stamp(img, dx, dy, self.dot_rim, (14, 16, 20, 255))
-        self.stamp(img, dx, dy, self.dot_fill, (232, 236, 240, 255))
+        d, tx, ty = mandelbox_rounds(fx[inside], fy[inside], rounds)
+        rock = trap_colours(tx, ty)
+        period = 40 / (k * self.PX)                     # faint contours outside, 40 px apart
+        dist = np.maximum(d, 0)
+        band = (np.abs((dist / period) % 1 - 0.5) > 0.47) * np.exp(-dist / (period * 6))
+        rgb = np.where((d < 0)[:, None], rock, BG_RGB + band[:, None] * CONTOUR)
+        img[inside, :3] = (np.clip(rgb, 0, 1) * 255).astype(np.uint8)
+        img[inside, 3] = 255
+        if dots > 0:
+            x, y, *_ = orbit(self.dx0, self.dy0, rounds)
+            px = np.round(self.W / 2 + x * k * self.PX).astype(np.int64)
+            py = np.round(self.H / 2 - (y * k + oy) * self.PX).astype(np.int64)
+            self.stamp(img, px, py, self.dot_rim, (14, 16, 20), dots)
+            self.stamp(img, px, py, self.dot_fill, (232, 236, 240), dots)
         return img
 
 
@@ -214,19 +219,24 @@ class Folds(Scene):
     SHEET_Y = -0.45          # centre of the working area, under the recipe bar
 
     def construct(self):
-        sheet = Sheet()
+        plane = Plane()
+        rounds = ValueTracker(0.0)                 # Mandelbox rounds applied so far
         k = ValueTracker(1.25)                     # scene units per fractal unit
+        window = ValueTracker(3.0)                 # the plane shown: +-3 at first, a sheet
+        dots = ValueTracker(1.0)                   # the reference dots' opacity
         oy = self.SHEET_Y
 
-        def redraw(mob):
-            mob.pixel_array = sheet.draw(k.get_value(), oy)
+        def draw():
+            return plane.draw(rounds.get_value(), k.get_value(), oy, window.get_value(), dots.get_value())
+
+        live = ImageMobject(draw()).set_height(config.frame_height)
+        live.set_resampling_algorithm(RESAMPLING_ALGORITHMS["linear"])
 
         def to_scene(x, y):
             return np.array([x * k.get_value(), y * k.get_value() + oy, 0.0])
 
-        self.add(sheet.mob)
-        sheet.mob.pixel_array = sheet.draw(k.get_value(), oy)
-        self.play(FadeIn(sheet.mob), run_time=1.0)
+        self.play(FadeIn(live), run_time=1.0)
+        live.add_updater(lambda m: setattr(m, "pixel_array", draw()))
 
         bar = VGroup()
 
@@ -239,123 +249,56 @@ class Folds(Scene):
             bar.add(c)
             return FadeIn(c, shift=0.2 * DOWN)
 
-        def animate_points(target, run_time, extra=(), traps=True):
-            """Move every sample from where it is to target(t) for t in 0..1. The traps
-            (closest each point has come to each axis) take in the step's end point,
-            eased in as it moves: the same rule the fractal images use."""
-            sx, sy, tx0, ty0 = sheet.x.copy(), sheet.y.copy(), sheet.tx.copy(), sheet.ty.copy()
-            ex, ey = target(sx, sy, 1.0)
-            tx1, ty1 = np.minimum(tx0, np.abs(ex)), np.minimum(ty0, np.abs(ey))
-            t = ValueTracker(0)
+        def advance(to, run_time, *extra):
+            """Fold on to `to` rounds; each third of a round (mirror, inside out, scale up)
+            eases itself, so the rounds move linearly."""
+            self.play(rounds.animate.set_value(to), *extra, run_time=run_time, rate_func=linear)
 
-            def upd(mob):
-                u = t.get_value()
-                sheet.x, sheet.y = target(sx, sy, u)
-                if traps:
-                    sheet.tx, sheet.ty = tx0 + (tx1 - tx0) * u, ty0 + (ty1 - ty0) * u
-                redraw(mob)
-
-            sheet.mob.add_updater(upd)
-            self.play(t.animate.set_value(1), *extra, run_time=run_time, rate_func=smooth)
-            sheet.mob.remove_updater(upd)
-
-        def flip(axis):
-            """Box fold on one axis, drawn as paper flipping over the creases at +-1."""
-            def target(sx, sy, t):
-                v = sx if axis == 0 else sy
-                out = np.abs(v) > 1
-                folded = np.where(out, np.sign(v) * (1 + (np.abs(v) - 1) * np.cos(np.pi * t)), v)
-                return (folded, sy) if axis == 0 else (sx, folded)
-            return target
-
-        # 1. Mirror: fold the paper over the creases.
+        # 1. Mirror over the creases at +-1.
         creases = VGroup(*[DashedLine(to_scene(s, -3.4), to_scene(s, 3.4)) for s in (-1, 1)],
                          *[DashedLine(to_scene(-3.4, s), to_scene(3.4, s)) for s in (-1, 1)])
         creases.set_stroke(GUIDE, width=2, opacity=0.8)
         self.play(add_card("mirror"), Create(creases), run_time=0.8)
-        animate_points(flip(0), 1.3)
-        animate_points(flip(1), 1.3)
+        advance(1 / 3, 2.2)
         self.play(FadeOut(creases), run_time=0.4)
 
         # 2. Inside out: points near the middle are pushed out past the circle.
         ring = Circle(radius=1.0 * k.get_value(), color=GUIDE, stroke_width=2).move_to(to_scene(0, 0))
         self.play(add_card("inside out"), Create(ring), run_time=0.8)
-
-        def inside_out(sx, sy, t):
-            f = np.maximum(1.0 / np.maximum(0.5, sx * sx + sy * sy), 1.0)
-            s = 1 + (f - 1) * t
-            return sx * s, sy * s
-        animate_points(inside_out, 1.4)
+        advance(2 / 3, 1.4)
         self.play(FadeOut(ring), run_time=0.4)
 
         # 3. Scale up (and add back where each point started), zooming out to keep it in view.
-        def scale_up(sx, sy, t):
-            return sx + (sx * 2 + sheet.x0 - sx) * t, sy + (sy * 2 + sheet.y0 - sy) * t
         self.play(add_card("scale up"), run_time=0.5)
-        animate_points(scale_up, 1.5, extra=[k.animate.set_value(0.7)])
+        advance(1.0, 1.5, k.animate.set_value(0.7))
 
         # Again, faster.
         repeat = Text("× 2", font_size=30, color=LABEL).next_to(bar, RIGHT, buff=0.35)
         self.play(FadeIn(repeat), *[Indicate(c, scale_factor=1.1, color=None) for c in bar],
                   run_time=0.5)
+        advance(5 / 3, 1.4)
+        advance(2.0, 0.9, k.animate.set_value(0.47))
 
-        def box_both(sx, sy, t):
-            x1, _ = flip(0)(sx, sy, t)
-            _, y1 = flip(1)(sx, sy, t)
-            return x1, y1
-        animate_points(box_both, 0.7)
-        animate_points(inside_out, 0.7)
-        animate_points(scale_up, 0.9, extra=[k.animate.set_value(0.47)])
-
-        # 2. Repeat for real: the 2D Mandelbox, morphing round by round (each pixel's
-        # point taken through whole rounds, then the next one partway).
-        side = 14.0 * 0.47                         # the image spans -7..7 fractal units
-        folds = [box_fold, sphere_fold]
-        res = 800
-        gy, gx = np.mgrid[7.0:-7.0:res * 1j, -7.0:7.0:res * 1j]
-        rounds = ValueTracker(2.0)
-
-        window = ValueTracker(3.0)                 # the plane shown: the sheet's +-3 at first
-
-        def fractal_at(r):
-            img = shade(*mandelbox_rounds(gx, gy, r), 7.0, res, 1)
-            h = window.get_value()
-            img[(np.abs(gx) > h) | (np.abs(gy) > h), 3] = 0
-            return img
-
-        # Every point goes home, keeping its colour: coloured by where it started, the
-        # sheet is now the fractal image's picture (its own orbit, at its start).
-        animate_points(lambda sx, sy, t: (sx + (sheet.x0 - sx) * t, sy + (sheet.y0 - sy) * t),
-                       1.6, traps=False)
-        sheet.dots = sheet.dots[:0]
-        redraw(sheet.mob)
-        # Then the box test: points whose orbits ran off go dark.
-        live = ImageMobject(fractal_at(2.0)).set_height(side).move_to([0, oy, 0])
+        # Then for real: the dots go, the rest of the plane joins in, and the rounds roll on.
+        self.play(dots.animate.set_value(0.0), window.animate.set_value(7.0), run_time=1.0)
         count = Text("× 2", font_size=30, color=LABEL).move_to(repeat, aligned_edge=LEFT)
-        self.play(FadeIn(live), run_time=0.8)
-        self.remove(sheet.mob, repeat)
+        self.remove(repeat)
         self.add(count)
-        # And the rest of the plane joins in.
-        live.add_updater(lambda m: setattr(m, "pixel_array", fractal_at(2.0)))
-        self.play(window.animate.set_value(7.0), run_time=1.0)
-        live.clear_updaters()
-
-        def morph(mob):
-            mob.pixel_array = fractal_at(rounds.get_value())
+        count.text = "× 2"
 
         def recount(mob):
             n = int(np.ceil(rounds.get_value() - 1e-6))
             if mob.text != f"× {n}":
                 mob.become(Text(f"× {n}", font_size=30, color=LABEL).move_to(repeat, aligned_edge=LEFT))
                 mob.text = f"× {n}"
-        count.text = "× 2"
-        live.add_updater(morph)
         count.add_updater(recount)
         # Early rounds slowly (most changes), later ones quicker.
         self.play(rounds.animate.set_value(12.0), run_time=6.5, rate_func=lambda t: t ** 1.5)
         live.clear_updaters()
         count.clear_updaters()
-        shown = ImageMobject(fractal_image("mandelbox", 12, folds, 2.0, 7.0)).set_height(side).move_to(live)
+        side = 14.0 * 0.47                         # the cached image spans -7..7 fractal units
+        folds = [box_fold, sphere_fold]
+        shown = ImageMobject(fractal_image("mandelbox", 12, folds, 2.0, 7.0)).set_height(side).move_to([0, oy, 0])
         self.add(shown)
         self.remove(live)                          # the sharper cached round 12 for the hold
         self.wait(1.0)
