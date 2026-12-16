@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+# Manim render output
+media/
+# Large source and output media (kept locally, not in git)
+footage/**/*.mp4
+footage/**/*.avi
+footage/**/*.mov
+footage/**/*.png
+audio/**/*.wav
+audio/**/*.mp3
+audio/**/*.m4a
+out/
+*.srt
+!script/*.srt
