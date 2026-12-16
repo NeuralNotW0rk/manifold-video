@@ -13,3 +13,4 @@ audio/**/*.m4a
 out/
 *.srt
 !script/*.srt
+footage/**/*.meta.json
