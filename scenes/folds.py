@@ -6,7 +6,8 @@
    inside out (sphere fold), scale up (and add back where each point started).
    Each fold drops a card into a recipe bar. Then a second, faster round.
 2. The real 2D Mandelbox for 1..12 rounds: detail appears with every repeat.
-3. Mix and match: the same blocks with a bigger scale, and with a twist added.
+3. Mix and match: the Mandelbox, the Mandelbox with a twist added, and a different
+   recipe from the same kind of blocks (PySpace's butterweed hills, sliced flat).
 
 The folds are the ones in manifold-core's sde_fractal.h, in 2D; the shape is
 the Mandelbox preset's box (half-size 6), divided by the scale tracker w.
@@ -23,7 +24,8 @@ BG = "#0e1014"
 LABEL = "#d8dee9"
 GUIDE = "#8fa1b3"
 CARD = {"mirror": "#5fb3b3", "inside out": "#9a86c2", "scale up": "#d0a85c",
-        "bigger scale": "#d0a85c", "twist": "#c2788a"}
+        "twist": "#c2788a", "scale + shift": "#d0a85c",
+        "box": "#a7b1bd", "ball": "#a7b1bd"}     # the base shape the folded point is measured against
 
 config.background_color = BG
 CACHE = Path(__file__).resolve().parent.parent / "media" / "folds_cache"
@@ -42,6 +44,26 @@ def sphere_fold(x, y, w, min_r2=0.5, fixed_r2=1.0):
 def twist(angle):
     c, s = np.cos(angle), np.sin(angle)
     return lambda x, y, w: (c * x + s * y, c * y - s * x, w)
+
+
+def butterweed(x0, y0, rounds=30, trap_rounds=5):
+    """PySpace's butterweed hills (mirror, scale 1.5 and shift, twist about x, twist
+    about y; a unit sphere), sliced at z = 0: distance and the per-axis traps, taken
+    after every step like mandelbox()'s but only over the first trap_rounds rounds,
+    since its small scale lets every point wander near an axis eventually."""
+    x, y, z, w = x0.copy(), y0.copy(), np.zeros_like(x0), np.ones_like(x0)
+    tx, ty = np.abs(x0), np.abs(y0)
+    turn = lambda a, u, v: (np.cos(a) * u + np.sin(a) * v, np.cos(a) * v - np.sin(a) * u)
+    for i in range(rounds):
+        steps = (lambda x, y, z, w: (np.abs(x), np.abs(y), np.abs(z), w),               # mirror
+                 lambda x, y, z, w: (1.5 * x - 1.0, 1.5 * y - 0.5, 1.5 * z - 0.2, 1.5 * w),  # scale + shift
+                 lambda x, y, z, w: (x, *turn(3.61, y, z), w),                          # twist
+                 lambda x, y, z, w: (turn(2.03, z, x)[1], y, turn(2.03, z, x)[0], w))   # twist
+        for step in steps:
+            x, y, z, w = step(x, y, z, w)
+            if i < trap_rounds:
+                tx, ty = np.minimum(tx, np.abs(x)), np.minimum(ty, np.abs(y))
+    return (np.sqrt(x * x + y * y + z * z) - 1.0) / w, tx, ty
 
 
 def sd_box(x, y, h):
@@ -74,9 +96,9 @@ TRAP_Y = np.array([0.52, 0.37, 0.17])     # sand: came near the x axis (small |y
 TRAP_FALLOFF = 0.3                        # how near counts: glow falls off over this distance
 
 
-def trap_colours(tx, ty):
-    u = np.exp(-tx / TRAP_FALLOFF)[..., None]
-    v = np.exp(-ty / TRAP_FALLOFF)[..., None]
+def trap_colours(tx, ty, falloff=TRAP_FALLOFF):
+    u = np.exp(-tx / falloff)[..., None]
+    v = np.exp(-ty / falloff)[..., None]
     return np.clip(TRAP_BASE + u * TRAP_X + v * TRAP_Y, 0, 1)
 
 
@@ -130,25 +152,25 @@ def mandelbox_rounds(x0, y0, rounds, scale=2.0):
     return sd_box(x, y, 6.0) / w, tx, ty
 
 
-def shade(d, tx, ty, half, n, ss):
+def shade(d, tx, ty, half, n, ss, falloff=TRAP_FALLOFF, contours=True):
     """Rock coloured by the traps, the outside dark with faint distance contours; RGBA."""
-    rock = trap_colours(tx, ty)
+    rock = trap_colours(tx, ty, falloff)
     period = 2 * half / n * 40
     dist = np.maximum(d, 0)
     band = (np.abs((dist / period) % 1 - 0.5) > 0.47) * np.exp(-dist / (period * 6))
-    rgb = np.where((d < 0)[..., None], rock, BG_RGB + band[..., None] * CONTOUR)
+    rgb = np.where((d < 0)[..., None], rock, BG_RGB + band[..., None] * CONTOUR * contours)
     rgb = rgb.reshape(n, ss, n, ss, 3).mean((1, 3))
     return np.concatenate([np.clip(rgb, 0, 1) * 255, np.full((n, n, 1), 255)], -1).astype(np.uint8)
 
 
-def fractal_image(key, rounds, folds, scale, half, n=900, ss=2):
-    """RGBA uint8, cached on disk under media/folds_cache."""
+def fractal_image(key, rounds, shape, half, falloff=TRAP_FALLOFF, contours=True, n=900, ss=2):
+    """RGBA uint8, cached on disk under media/folds_cache. shape(x, y) gives d, tx, ty."""
     path = CACHE / f"{key}_{rounds}_{n}_axes3.npy"
     if path.exists():
         return np.load(path)
     y, x = np.mgrid[half:-half:n * ss * 1j, -half:half:n * ss * 1j]
-    d, tx, ty = mandelbox(x, y, rounds, folds, scale, axes=True)
-    out = shade(d, tx, ty, half, n, ss)
+    d, tx, ty = shape(x, y)
+    out = shade(d, tx, ty, half, n, ss, falloff, contours)
     CACHE.mkdir(parents=True, exist_ok=True)
     np.save(path, out)
     return out
@@ -246,15 +268,13 @@ class Folds(Scene):
         def to_scene(x, y):
             return np.array([x * k.get_value(), y * k.get_value() + oy, 0.0])
 
-        self.play(FadeIn(live), run_time=1.0)
-        live.add_updater(lambda m: setattr(m, "pixel_array", draw()))
 
         bar = VGroup()
 
-        def add_card(name):
+        def add_card(name, buff=0.2):
             c = card(name)
             if len(bar):
-                c.next_to(bar, RIGHT, buff=0.2)
+                c.next_to(bar, RIGHT, buff=buff)
             else:
                 c.to_edge(UP, buff=0.35).to_edge(LEFT, buff=0.6)
             bar.add(c)
@@ -265,11 +285,14 @@ class Folds(Scene):
             eases itself, so the rounds move linearly."""
             self.play(rounds.animate.set_value(to), *extra, run_time=run_time, rate_func=linear)
 
+        self.play(FadeIn(live), add_card("box"), run_time=1.0)   # the base shape, then the folds
+        live.add_updater(lambda m: setattr(m, "pixel_array", draw()))
+
         # 1. Mirror over the creases at +-1.
         creases = VGroup(*[DashedLine(to_scene(s, -3.4), to_scene(s, 3.4)) for s in (-1, 1)],
                          *[DashedLine(to_scene(-3.4, s), to_scene(3.4, s)) for s in (-1, 1)])
         creases.set_stroke(GUIDE, width=2, opacity=0.8)
-        self.play(add_card("mirror"), Create(creases), run_time=0.8)
+        self.play(add_card("mirror", buff=0.45), Create(creases), run_time=0.8)
         advance(1 / 3, 2.2)
         self.play(FadeOut(creases), run_time=0.4)
 
@@ -285,7 +308,7 @@ class Folds(Scene):
 
         # Again, faster.
         repeat = Text("× 2", font_size=30, color=LABEL).next_to(bar, RIGHT, buff=0.35)
-        self.play(FadeIn(repeat), *[Indicate(c, scale_factor=1.1, color=None) for c in bar],
+        self.play(FadeIn(repeat), *[Indicate(c, scale_factor=1.1, color=None) for c in bar[1:]],
                   run_time=0.5)
         advance(5 / 3, 1.4)
         advance(2.0, 0.9, k.animate.set_value(0.47))
@@ -309,25 +332,26 @@ class Folds(Scene):
         count.clear_updaters()
         side = 14.0 * 0.47                         # the cached image spans -7..7 fractal units
         folds = [box_fold, sphere_fold]
-        shown = ImageMobject(fractal_image("mandelbox", 12, folds, 2.0, 7.0)).set_height(side).move_to([0, oy, 0])
+        shown = ImageMobject(fractal_image("mandelbox", 12, lambda x, y: mandelbox(x, y, 12, folds, 2.0, axes=True), 7.0)).set_height(side).move_to([0, oy, 0])
         self.add(shown)
         self.remove(live)                          # the sharper cached round 12 for the hold
         self.wait(1.0)
 
         # 3. Mix and match.
         panel = 4.1
-        variants = [
-            ("mandelbox", ["mirror", "inside out", "scale up"], [box_fold, sphere_fold], 2.0, 7.0, None),
-            ("bigger", ["mirror", "inside out", "bigger scale"], [box_fold, sphere_fold], 2.5, 5.0,
-             "bigger scale"),
-            ("twist", ["mirror", "inside out", "twist", "scale up"],
-             [box_fold, sphere_fold, twist(0.25)], 2.0, 7.0, "twist"),
+        box = lambda fs, r: (lambda x, y: mandelbox(x, y, r, fs, 2.0, axes=True))
+        variants = [   # key, recipe, rounds, shape, half-width, trap falloff, contours, new cards
+            ("mandelbox", ["box", "mirror", "inside out", "scale up"], 12,
+             box([box_fold, sphere_fold], 12), 7.0, TRAP_FALLOFF, True, []),
+            ("twist", ["box", "mirror", "inside out", "twist", "scale up"], 7,
+             box([box_fold, sphere_fold, twist(0.25)], 7), 7.0, TRAP_FALLOFF, True, ["twist"]),
+            ("butterweed", ["ball", "mirror", "scale + shift", "twist", "twist"], 30,
+             butterweed, 2.0, 0.1, False, ["scale + shift"]),
         ]
         xs = [-4.65, 0.0, 4.65]
         panels, recipes, new_parts = [], [], []
-        for (key, names, fs, scale, half, new), x in zip(variants, xs):
-            rounds = 12 if key == "mandelbox" else 7
-            img = ImageMobject(fractal_image(key, rounds, fs, scale, half)).set_height(panel)
+        for (key, names, rounds, shape, half, falloff, contours, new), x in zip(variants, xs):
+            img = ImageMobject(fractal_image(key, rounds, shape, half, falloff, contours)).set_height(panel)
             img.move_to([x, 0.75, 0])
             cards = VGroup(*[card(n, height=0.42, font=19) for n in names]).arrange(RIGHT, buff=0.1)
             cards.next_to(img, DOWN, buff=0.3)
@@ -336,9 +360,9 @@ class Folds(Scene):
             panels.append(img)
             recipes.append(cards)
             if new:
-                ring = SurroundingRectangle(cards[names.index(new)], color=LABEL, buff=0.06,
-                                            corner_radius=0.12, stroke_width=2)
-                new_parts.append(ring)
+                new_parts.append(VGroup(*[SurroundingRectangle(cards[i], color=LABEL, buff=0.06,
+                                                               corner_radius=0.12, stroke_width=2)
+                                          for i, n in enumerate(names) if n in new]))
 
         self.play(FadeOut(bar), FadeOut(count),
                   FadeTransform(shown, panels[0]), FadeIn(recipes[0], shift=0.2 * UP), run_time=1.0)
