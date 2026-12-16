@@ -2,17 +2,21 @@
 
 Audience: general public. Tone: casual, own voice. Target 3:45-4:00 (~560 words).
 
-| # | Segment | ~Time | Visuals |
-|---|---|---|---|
-| 1 | Hook | 0:15 | Fly-through (Godot) |
-| 2 | Inspirations; triangles vs infinite detail | 0:20 | Minecraft, No Man's Sky (2-3 s each, labelled); zoom into the fractal |
-| 3 | Raymarching | 0:30 | Manim: ray stepping through circles |
-| 4 | Folds into fractals | 0:30 | Manim: space folding; Godot clip editing folds |
-| 5 | 2021 prototype to an engine-agnostic core | 0:25 | Prototype footage; box diagram |
-| 6 | The blending pitfall | 0:25 | Manim: ray overshoots into rock, then crawls |
-| 7 | Realistic terrain | 0:35 | GAN tiles, erosion sim, Julia set beside a river network |
-| 8 | Meshing for physics; hybrid rendering | 0:25 | Wireframe mesh around the player, digging |
-| 9 | Close | 0:10 | Planet from orbit |
+Timings are the narration below at a casual 150 words a minute (589 words, ~3:55
+in all); the visuals fill each segment to its narration. Built clip lengths are
+from the current renders.
+
+| # | Segment | ~Time | Built | Still to capture or make |
+|---|---|---|---|---|
+| 1 | Hook | 0:12 | | Godot fly-through, ~15 s: in to the planet, hills and canyons, end on the giant fractal |
+| 2 | Inspirations; triangles vs infinite detail | 0:30 | | Minecraft, No Man's Sky (2-3 s each, labelled, own gameplay); Godot zoom into the fractal, ~8 s |
+| 3 | Raymarching | 0:27 | SphereTracing, 27 s | |
+| 4 | Folds into fractals | 0:24 | Folds, 26 s | Optional: Godot clip editing folds live |
+| 5 | 2021 prototype to an engine-agnostic core | 0:28 | EngineCore, 16 s | Prototype footage, ~10 s (recut from LatentSpaceAnimation demo0) |
+| 6 | The blending pitfall | 0:34 | Blending, 26 s | Godot blend seam before/after, ~8-10 s: one path rendered with region_levels 0 (smooth) and 3 (sliced), normal and step-count views |
+| 7 | Realistic terrain | 0:44 | Erosion time-lapse, 13 s; RiversJulia, 18 s | GAN tiles, ~10 s (recut from demo0) |
+| 8 | Meshing for physics; hybrid rendering | 0:29 | SurfaceNets, 20 s | Godot digging with the collision mesh visible, ~6-8 s; hybrid rendering comparison (depth mesh vs plain raymarching, frame time on screen), ~6-8 s |
+| 9 | Close | 0:08 | | Planet from orbit, ~8 s (check footage/godot/test_orbit.mp4) |
 
 ## Narration
 
