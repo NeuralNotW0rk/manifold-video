@@ -42,15 +42,16 @@ WIDTH = 3.5          # the blend band, centred on x = 0
 SLICES = 5
 
 
-def fractal_and_trap(x, y):
+def fractal_and_traps(x, y):
+    """Distance, and the orbit traps (closest approach to each axis) the folds scene colours by."""
     k, (cx, cy) = FRACTAL_SIZE, FRACTAL_CENTRE
-    d, trap = mandelbox((x - cx) / k, (y - cy) / k, FRACTAL_ROUNDS, FRACTAL_FOLDS, 2.0)
-    return d * k, trap
+    d, tx, ty = mandelbox((x - cx) / k, (y - cy) / k, FRACTAL_ROUNDS, FRACTAL_FOLDS, 2.0, axes=True)
+    return d * k, tx, ty
 
 
 def fractal(x, y):
     """The Mandelbox wall: arches, sphere-cut hollows, filigree."""
-    return fractal_and_trap(x, y)[0]
+    return fractal_and_traps(x, y)[0]
 
 
 def weight(x, centre=0.0, width=WIDTH):

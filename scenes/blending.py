@@ -18,7 +18,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import blend_world as bw  # noqa: E402
-from folds import ROCK  # noqa: E402
+from folds import trap_colours  # noqa: E402
 
 BG = "#0e1014"
 LABEL = "#d8dee9"
@@ -41,10 +41,8 @@ class Canvas:
         self.Y, self.X = np.mgrid[hh:-hh:self.H * 1j, -hw:hw:self.W * 1j]
         # Both worlds once: every blend of them is a mix of these.
         self.p = bw.planet(self.X, self.Y)
-        self.f, trap = bw.fractal_and_trap(self.X, self.Y)
-        t = np.clip(np.log1p(trap) / 2.2, 0, 1)[..., None]     # as the folds scene colours it
-        a, b, c = ROCK
-        self.fractal_rgb = np.where(t < 0.5, a + (b - a) * (t * 2), b + (c - b) * ((t - 0.5) * 2))
+        self.f, tx, ty = bw.fractal_and_traps(self.X, self.Y)
+        self.fractal_rgb = trap_colours(tx, ty)                    # as the folds scene colours it
 
     def mix(self, w):
         return (1 - w) * self.p + w * self.f
