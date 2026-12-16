@@ -157,7 +157,8 @@ class Plane:
     coloured by its orbit traps (teal near the y axis, sand near the x axis), dark
     where it has left the box: at 0 rounds a glowing cross on a plate, at 12 the
     Mandelbox. Over it, a lattice of reference dots shows where points actually go,
-    moved by the same eased steps, so the two always agree."""
+    moved by the same eased steps, so the two always agree; a faint ring stays where
+    each started, since that's where its colour shows."""
     W, H = 1600, 900                      # canvas pixels covering the whole frame
     PX = W / config.frame_width           # pixels per scene unit
 
@@ -167,6 +168,10 @@ class Plane:
         dy, dx = np.mgrid[half:-half:m * 1j, -half:half:m * 1j]
         self.dx0, self.dy0 = dx.ravel(), dy.ravel()
         self.dot_fill, self.dot_rim = self.disc(3.2), self.disc(4.6)
+        # A faint ring where each dot started: the spot whose colour its journey sets.
+        oy_, ox_ = self.disc(4.4)
+        keep = ox_ ** 2 + oy_ ** 2 >= 3.2 ** 2
+        self.home_ring = (oy_[keep], ox_[keep])
 
     @staticmethod
     def disc(radius):
@@ -199,6 +204,9 @@ class Plane:
         img[inside, :3] = (np.clip(rgb, 0, 1) * 255).astype(np.uint8)
         img[inside, 3] = 255
         if dots > 0:
+            hx = np.round(self.W / 2 + self.dx0 * k * self.PX).astype(np.int64)
+            hy = np.round(self.H / 2 - (self.dy0 * k + oy) * self.PX).astype(np.int64)
+            self.stamp(img, hx, hy, self.home_ring, (232, 236, 240), 0.45 * dots)
             x, y, *_ = orbit(self.dx0, self.dy0, rounds)
             px = np.round(self.W / 2 + x * k * self.PX).astype(np.int64)
             py = np.round(self.H / 2 - (y * k + oy) * self.PX).astype(np.int64)
