@@ -51,13 +51,15 @@ def sd_box(x, y, h):
 
 def mandelbox(x0, y0, rounds, folds, scale, axes=False):
     """Distance to the shape and an orbit trap: the closest approach to the centre, or
-    with axes, to each axis (min |x| and min |y|) as two traps."""
+    with axes, to each axis (min |x| and min |y|) as two traps, taken after every fold
+    and scale (as the sheet takes them, so its colours match these)."""
     x, y, w = x0.copy(), y0.copy(), np.ones_like(x0)
     trap = np.full_like(x0, 1e9)
     tx, ty = np.abs(x0), np.abs(y0)
     for _ in range(rounds):
         for f in folds:
             x, y, w = f(x, y, w)
+            tx, ty = np.minimum(tx, np.abs(x)), np.minimum(ty, np.abs(y))
         x, y, w = x * scale + x0, y * scale + y0, w * abs(scale) + 1  # scale, add back
         trap = np.minimum(trap, np.hypot(x, y))
         tx, ty = np.minimum(tx, np.abs(x)), np.minimum(ty, np.abs(y))
@@ -93,22 +95,28 @@ def mandelbox_rounds(x0, y0, rounds, scale=2.0):
     frac = rounds - whole
     d, tx, ty = None, np.abs(x0), np.abs(y0)
     x, y, w = x0.copy(), y0.copy(), np.ones_like(x0)
+    def take(tx, ty, ex, ey, amount):
+        """Traps updated with a step's end point, eased in by amount (as the sheet does)."""
+        return (tx + (np.minimum(tx, np.abs(ex)) - tx) * amount,
+                ty + (np.minimum(ty, np.abs(ey)) - ty) * amount)
     for _ in range(whole):
-        x, y, w = box_fold(x, y, w)
-        x, y, w = sphere_fold(x, y, w)
+        for step in (box_fold, sphere_fold):
+            x, y, w = step(x, y, w)
+            tx, ty = take(tx, ty, x, y, 1.0)
         x, y, w = x * scale + x0, y * scale + y0, w * abs(scale) + 1
-        tx, ty = np.minimum(tx, np.abs(x)), np.minimum(ty, np.abs(y))
+        tx, ty = take(tx, ty, x, y, 1.0)
     if frac > 0:
         ease = lambda u: (lambda c: c * c * (3 - 2 * c))(np.clip(u, 0, 1))
         a, b, c = ease(3 * frac), ease(3 * frac - 1), ease(3 * frac - 2)
         fx, fy, _ = box_fold(x, y, w)
+        tx, ty = take(tx, ty, fx, fy, a)
         x, y = x + (fx - x) * a, y + (fy - y) * a
         sx, sy, sw = sphere_fold(x, y, w)
+        tx, ty = take(tx, ty, sx, sy, b)
         x, y, w = x + (sx - x) * b, y + (sy - y) * b, w + (sw - w) * b
-        x, y, w = x + (x * (scale - 1) + x0) * c, y + (y * (scale - 1) + y0) * c, w + (w * (abs(scale) - 1) + 1) * c
-        # The traps take the new round in as it scales, so a whole round matches exactly.
-        tx = tx + (np.minimum(tx, np.abs(x)) - tx) * c
-        ty = ty + (np.minimum(ty, np.abs(y)) - ty) * c
+        ex, ey = x * scale + x0, y * scale + y0
+        tx, ty = take(tx, ty, ex, ey, c)
+        x, y, w = x + (ex - x) * c, y + (ey - y) * c, w + (w * (abs(scale) - 1) + 1) * c
     return sd_box(x, y, 6.0) / w, tx, ty
 
 
@@ -125,7 +133,7 @@ def shade(d, tx, ty, half, n, ss):
 
 def fractal_image(key, rounds, folds, scale, half, n=900, ss=2):
     """RGBA uint8, cached on disk under media/folds_cache."""
-    path = CACHE / f"{key}_{rounds}_{n}_axes2.npy"
+    path = CACHE / f"{key}_{rounds}_{n}_axes3.npy"
     if path.exists():
         return np.load(path)
     y, x = np.mgrid[half:-half:n * ss * 1j, -half:half:n * ss * 1j]
@@ -231,16 +239,20 @@ class Folds(Scene):
             bar.add(c)
             return FadeIn(c, shift=0.2 * DOWN)
 
-        def animate_points(target, run_time, extra=()):
-            """Move every sample from where it is to target(t) for t in 0..1."""
+        def animate_points(target, run_time, extra=(), traps=True):
+            """Move every sample from where it is to target(t) for t in 0..1. The traps
+            (closest each point has come to each axis) take in the step's end point,
+            eased in as it moves: the same rule the fractal images use."""
             sx, sy, tx0, ty0 = sheet.x.copy(), sheet.y.copy(), sheet.tx.copy(), sheet.ty.copy()
+            ex, ey = target(sx, sy, 1.0)
+            tx1, ty1 = np.minimum(tx0, np.abs(ex)), np.minimum(ty0, np.abs(ey))
             t = ValueTracker(0)
 
             def upd(mob):
-                sheet.x, sheet.y = target(sx, sy, t.get_value())
-                # The traps: the closest each point has come to each axis, as it goes.
-                sheet.tx = np.minimum(tx0, np.abs(sheet.x))
-                sheet.ty = np.minimum(ty0, np.abs(sheet.y))
+                u = t.get_value()
+                sheet.x, sheet.y = target(sx, sy, u)
+                if traps:
+                    sheet.tx, sheet.ty = tx0 + (tx1 - tx0) * u, ty0 + (ty1 - ty0) * u
                 redraw(mob)
 
             sheet.mob.add_updater(upd)
@@ -303,14 +315,30 @@ class Folds(Scene):
         gy, gx = np.mgrid[7.0:-7.0:res * 1j, -7.0:7.0:res * 1j]
         rounds = ValueTracker(2.0)
 
-        def fractal_at(r):
-            return shade(*mandelbox_rounds(gx, gy, r), 7.0, res, 1)
+        window = ValueTracker(3.0)                 # the plane shown: the sheet's +-3 at first
 
+        def fractal_at(r):
+            img = shade(*mandelbox_rounds(gx, gy, r), 7.0, res, 1)
+            h = window.get_value()
+            img[(np.abs(gx) > h) | (np.abs(gy) > h), 3] = 0
+            return img
+
+        # Every point goes home, keeping its colour: coloured by where it started, the
+        # sheet is now the fractal image's picture (its own orbit, at its start).
+        animate_points(lambda sx, sy, t: (sx + (sheet.x0 - sx) * t, sy + (sheet.y0 - sy) * t),
+                       1.6, traps=False)
+        sheet.dots = sheet.dots[:0]
+        redraw(sheet.mob)
+        # Then the box test: points whose orbits ran off go dark.
         live = ImageMobject(fractal_at(2.0)).set_height(side).move_to([0, oy, 0])
         count = Text("× 2", font_size=30, color=LABEL).move_to(repeat, aligned_edge=LEFT)
-        self.play(FadeOut(sheet.mob), FadeIn(live), run_time=0.8)
-        self.remove(repeat)
+        self.play(FadeIn(live), run_time=0.8)
+        self.remove(sheet.mob, repeat)
         self.add(count)
+        # And the rest of the plane joins in.
+        live.add_updater(lambda m: setattr(m, "pixel_array", fractal_at(2.0)))
+        self.play(window.animate.set_value(7.0), run_time=1.0)
+        live.clear_updaters()
 
         def morph(mob):
             mob.pixel_array = fractal_at(rounds.get_value())
