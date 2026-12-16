@@ -1,18 +1,25 @@
-"""Erosion time-lapse: a tile from manifold-core's erosion lab, eroded a little
-more in each run, rendered in 3D as one continuous animation.
+"""Erosion time-lapse: one run of manifold-core's erosion lab on a tile,
+recorded as it goes and rendered in 3D.
 
-The lab erodes from scratch every run, so "time" here is the amount of
-erosion: each run (footage/erosion/fF) scales droplets, slumping iterations
-and stream power by F of the defaults. Frames blend the heights between
-neighbouring runs. Make the runs with make_runs() (or see the loop in the
-README), then:
+The lab's --snapshots records the run (mf_erode_tile_recorded) into
+footage/erosion/recorded: the bare tile, then a snapshot after each stage
+of each of the 4 passes and 16 through each pass's droplets, 81 in all, the
+last the finished tile. Frames step through them in order, crossfading
+between neighbours. Record the run with --record (about 8 s), then:
 
-  .venv/Scripts/python scenes/erosion_timelapse.py [--preview] [--still F]
+  .venv/Scripts/python scenes/erosion_timelapse.py [--record] [--preview] [--still T]
 
-Writes footage/erosion/erosion_timelapse.mp4 (or a PNG with --still).
+What's literal about it: lakes are routed once a pass, so the water
+changes 4 times (crossfaded here); stream power cuts valleys at the start
+of each pass; river beds are cut at the very end.
+
+Writes footage/erosion/erosion_timelapse.mp4 (or a PNG with --still, T
+in [0, 1] through the run).
 """
 
 import argparse
+import functools
+import json
 import os
 import subprocess
 from pathlib import Path
@@ -22,8 +29,9 @@ import pyvista as pv
 
 REPO = Path(__file__).resolve().parent.parent
 RUNS = REPO / "footage" / "erosion"
+RECORDED = RUNS / "recorded"
 LAB = Path("C:/Users/griff/Documents/GitHub/manifold-core/build/bin/Release/manifold_lab.exe")
-LEVELS = [0.03, 0.08, 0.15, 0.25, 0.4, 0.6, 0.8, 1.0]
+SNAPSHOTS = 16                    # per pass's droplets
 CELL = 7.67                       # metres per cell
 EXAGGERATION = 2.0
 BG = "#0e1014"
@@ -34,46 +42,38 @@ ROCK = np.array([0.46, 0.45, 0.43])
 WATER = np.array([0.30, 0.45, 0.55])
 
 
-def make_runs():
-    """Erodes the lab's default tile at each level (about 2-6 s a run)."""
-    for f in LEVELS:
-        args = [str(LAB), "--out", str(RUNS / f"f{f}"), "--size", "1024", "--amplitude", "1000",
-                "--frequency", "0.00025", "--octaves", "10", "--planet-seed", "1337",
-                "--set", f"droplets={f}", "--set", f"thermal={max(1, round(40 * f))}",
-                "--set", f"stream={f}"]
-        subprocess.run(args, check=True)
+def record_run():
+    """Erodes the lab's default tile once, with the defaults, recording it."""
+    args = [str(LAB), "--out", str(RECORDED), "--size", "1024", "--amplitude", "1000",
+            "--frequency", "0.00025", "--octaves", "10", "--planet-seed", "1337",
+            "--snapshots", str(SNAPSHOTS)]
+    subprocess.run(args, check=True)
 
 
-def load(level):
-    d = RUNS / f"f{level}"
-    return (np.load(d / "run1_height.npy"), np.load(d / "run1_water.npy"),
-            np.load(d / "run1_kinds.npy"))
+def snapshot_prefixes():
+    """The bare tile, then every snapshot in order."""
+    index = json.loads((RECORDED / "snapshots.json").read_text())
+    return ["run0_"] + [s["prefix"] for s in index["snapshots"]]
 
 
-def bare():
-    return np.load(RUNS / f"f{LEVELS[0]}" / "run0_height.npy")
-
-
-def colours(h, water, kinds, wet):
-    """Ground by slope (grass on gentle ground, dirt then rock on steep), water blended in by wet."""
+def colours(h, water):
+    """Ground by slope (grass on gentle ground, dirt then rock on steep); water where it stands."""
     gy, gx = np.gradient(h, CELL)
     slope = np.hypot(gx, gy)
     a = np.clip((slope - 0.15) / 0.25, 0, 1)[..., None]
     b = np.clip((slope - 0.45) / 0.3, 0, 1)[..., None]
     rgb = GRASS * (1 - a) + DIRT * a
     rgb = rgb * (1 - b) + ROCK * b
-    lake = ((kinds == 2) | (kinds == 1) | (water - h > 0.3))[..., None]
-    river = (kinds == 3)[..., None]
-    rgb = np.where(lake | river, rgb * (1 - wet) + WATER * wet, rgb)
-    return rgb
+    return np.where((water > h)[..., None], WATER, rgb)
 
 
 class Terrain:
-    """The tile's levels of erosion, each drawn once: a frame blends two of them."""
+    """The recorded run's snapshots, each drawn when first needed: a frame blends two neighbours."""
 
     def __init__(self, step=1):
         self.step = step
-        h0 = bare()[::step, ::step]
+        self.prefixes = snapshot_prefixes()
+        h0 = np.load(RECORDED / "run0_height.npy")[::step, ::step]
         n = self.n = h0.shape[0]
         self.spacing = CELL * step
         y, x = np.mgrid[0:n, 0:n] * self.spacing
@@ -85,35 +85,34 @@ class Terrain:
         a = (r * n + c).ravel()
         quads = np.stack([np.full_like(a, 4), a, a + 1, a + n + 1, a + n], 1)
         self.grid = pv.PolyData(pts.astype(np.float32), faces=quads.ravel())
-        self.amounts = [0.0] + LEVELS
-        self.tops, self.rgbs = [], []
-        for f in self.amounts:
-            if f == 0.0:                    # the bare tile: no water yet
-                h = bare()
-                top, rgb = h, colours(h, h, np.zeros(h.shape, np.uint8), 0.0)
-            else:
-                h, water, kinds = load(f)
-                lake = (kinds == 2) | (kinds == 1)
-                top = np.where(lake, np.maximum(water, h), h)   # lakes lie flat
-                rgb = colours(h, water, kinds, 1.0)
-            # Flattened in the mesh's point order, ready to upload.
-            self.tops.append((top[::step, ::step] * EXAGGERATION).astype(np.float32))
-            self.rgbs.append((rgb[::step, ::step] * 255).reshape(-1, 3).astype(np.float32))
+
+    @functools.lru_cache(maxsize=4)
+    def level(self, k):
+        """Snapshot k's surface (lakes lie flat) and colours, flattened in the mesh's point order."""
+        prefix = self.prefixes[k]
+        h = np.load(RECORDED / f"{prefix}height.npy")
+        water = h if prefix == "run0_" else np.load(RECORDED / f"{prefix}water.npy")
+        top = np.maximum(water, h)
+        rgb = colours(h, water)
+        s = self.step
+        return ((top[::s, ::s] * EXAGGERATION).astype(np.float32),
+                (rgb[::s, ::s] * 255).reshape(-1, 3).astype(np.float32))
 
     def update(self, t):
-        """Shows erosion amount t in [0, 1]: heights, water and colours crossfade
-        between the neighbouring runs, so lakes fill and drain smoothly."""
-        i = int(np.clip(np.searchsorted(self.amounts, t) - 1, 0, len(self.amounts) - 2))
-        f0, f1 = self.amounts[i], self.amounts[i + 1]
-        u = np.float32(np.clip((t - f0) / (f1 - f0), 0, 1))
-        z = self.tops[i] + (self.tops[i + 1] - self.tops[i]) * u
+        """Shows the run at t in [0, 1], bare to finished, the snapshots evenly
+        spaced: heights, water and colours crossfade between neighbours."""
+        x = float(np.clip(t, 0, 1)) * (len(self.prefixes) - 1)
+        i = min(int(x), len(self.prefixes) - 2)
+        u = np.float32(x - i)
+        (top0, rgb0), (top1, rgb1) = self.level(i), self.level(i + 1)
+        z = top0 + (top1 - top0) * u
         gy, gx = np.gradient(z, self.spacing)
         normals = np.stack([-gx, -gy, np.ones_like(z)], -1)
         normals /= np.linalg.norm(normals, axis=-1, keepdims=True)
         self.grid.points[:, 2] = z.ravel()
         self.grid.point_data["Normals"] = normals.reshape(-1, 3)
         self.grid.point_data.active_normals_name = "Normals"
-        self.grid["rgb"] = (self.rgbs[i] + (self.rgbs[i + 1] - self.rgbs[i]) * u).astype(np.uint8)
+        self.grid["rgb"] = (rgb0 + (rgb1 - rgb0) * u).astype(np.uint8)
         self.grid.Modified()
 
 
@@ -173,8 +172,8 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--preview", action="store_true")
     p.add_argument("--still", type=float)
-    p.add_argument("--make-runs", action="store_true")
+    p.add_argument("--record", action="store_true", help="record the run first")
     a = p.parse_args()
-    if a.make_runs:
-        make_runs()
+    if a.record:
+        record_run()
     render(a.preview, a.still)
