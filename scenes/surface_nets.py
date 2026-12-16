@@ -4,7 +4,8 @@ A grid is sampled around the player; where the surface crosses a cell, the
 cell gets one vertex at the mean of its edge crossings; vertices of cells on
 either side of a crossed edge are joined. (manifold-core's buildMesh does the
 same in 3D, with quads.) Then a dig rebuilds the mesh, and walking on makes
-the region snap forward a few cells and rebuild, as ManifoldWorld does.
+the region snap forward a few cells and rebuild, as ManifoldWorld does (the
+old mesh is dropped whole). Last, a reminder that the mesh is only for physics.
 
 Render:  .venv/Scripts/manim -pql scenes/surface_nets.py SurfaceNets
 """
@@ -219,6 +220,10 @@ class SurfaceNets(Scene):
                 self.play(FadeOut(mesh_now), FadeOut(grid_now), FadeIn(new_mesh), FadeIn(new_grid),
                           run_time=0.5)
                 mesh_now, grid_now = new_mesh, new_grid
+        self.wait(0.6)
+
+        # 7. The mesh is never seen: the picture comes from the raymarcher.
+        self.play(self.say("only for physics: what you see is raymarched"), run_time=0.8)
         self.wait(1.5)
 
     def say(self, text):
