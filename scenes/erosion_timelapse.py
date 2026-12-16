@@ -13,6 +13,9 @@ What's literal about it: lakes are routed once a pass, so the water
 changes 4 times (crossfaded here); stream power cuts valleys at the start
 of each pass; river beds are cut at the very end.
 
+It ends by rising to look straight down on the finished tile, and saves that
+frame at 3x as timelapse_end.png: the picture rivers_julia.py opens on.
+
 Writes footage/erosion/erosion_timelapse.mp4 (or a PNG with --still, T
 in [0, 1] through the run).
 """
@@ -138,6 +141,28 @@ def camera(pl, angle):
     pl.camera.view_angle = 35
 
 
+# The time-lapse ends looking straight down on the finished tile, x right and y up,
+# framed so the rivers clip (rivers_julia.py) can open on the same picture.
+TOP_DISTANCE = 26000.0
+TOP_VIEW_ANGLE = 20.0
+RISE_SECONDS = 2.5
+
+
+def rise(pl, start_angle, u):
+    """From the orbit at start_angle (degrees) up to the top-down view, u in [0, 1]:
+    turning to face north, tilting down and pulling back as it goes."""
+    a0, a1 = np.radians(start_angle), np.radians(-90.0)
+    e0, e1 = np.arctan2(3600.0, 7200.0), np.radians(90.0)
+    r0, r1 = np.hypot(7200.0, 3600.0), TOP_DISTANCE
+    a, e = a0 + (a1 - a0) * u, e0 + (e1 - e0) * u
+    r = r0 * (r1 / r0) ** u                        # pull back evenly in scale
+    focus = np.array([0.0, 0.0, 300.0])
+    pl.camera.position = tuple(focus + r * np.array([np.cos(e) * np.cos(a), np.cos(e) * np.sin(a), np.sin(e)]))
+    pl.camera.focal_point = tuple(focus)
+    pl.camera.up = (-np.sin(e) * np.cos(a), -np.sin(e) * np.sin(a), np.cos(e))
+    pl.camera.view_angle = 35 + (TOP_VIEW_ANGLE - 35) * u
+
+
 def render(preview, still):
     size = (960, 540) if preview else (1920, 1080)
     terrain = Terrain(step=2 if preview else 1)
@@ -164,6 +189,19 @@ def render(preview, still):
         terrain.update(float(t))
         camera(pl, -75 + 30 * i / frames)       # a slow quarter-ish orbit
         pl.write_frame()
+    end_angle = -75 + 30 * (frames - 1) / frames
+    rises = int(fps * RISE_SECONDS)
+    for i in range(1, rises + 1):               # then up to look straight down
+        u = i / rises
+        rise(pl, end_angle, u * u * (3 - 2 * u))
+        pl.write_frame()
+    for _ in range(fps // 2):                   # and hold there for the cut
+        pl.write_frame()
+    # The last frame again at 3x, the picture rivers_julia.py opens on and zooms into.
+    end = RUNS / ("timelapse_end_preview.png" if preview else "timelapse_end.png")
+    pl.window_size = [3 * size[0], 3 * size[1]]
+    pl.screenshot(str(end))
+    print("wrote", end)
     pl.close()
     print("wrote", out)
 
