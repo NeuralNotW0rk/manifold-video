@@ -1,0 +1,468 @@
+{
+ "text": " Blending was harder than I expected. I wanted the planet to kind of melt into the fractal. If you just mix the two, it looks fine, but that how far away answer stops being honest. Trust it and the rays go straight through walls. Play it safe and those spots get about 3 times slower. For now, I just pay the price.",
+ "segments": [
+  {
+   "id": 0,
+   "seek": 0,
+   "start": 2.9400000000000013,
+   "end": 25.3,
+   "text": " Blending was harder than I expected. I wanted the planet to kind of melt into the fractal. If you just mix the two, it looks fine, but that how far away answer stops being honest. Trust it and the rays go straight through walls. Play it safe and those spots get about 3 times slower. For now, I just pay the price.",
+   "tokens": [
+    50363,
+    1086,
+    1571,
+    373,
+    7069,
+    621,
+    314,
+    2938,
+    13,
+    314,
+    2227,
+    262,
+    5440,
+    284,
+    1611,
+    286,
+    16867,
+    656,
+    262,
+    12999,
+    282,
+    13,
+    1002,
+    345,
+    655,
+    5022,
+    262,
+    734,
+    11,
+    340,
+    3073,
+    3734,
+    11,
+    475,
+    326,
+    703,
+    1290,
+    1497,
+    3280,
+    9911,
+    852,
+    5508,
+    13,
+    9870,
+    340,
+    290,
+    262,
+    24823,
+    467,
+    3892,
+    832,
+    7714,
+    13,
+    3811,
+    340,
+    3338,
+    290,
+    883,
+    10222,
+    651,
+    546,
+    513,
+    1661,
+    13611,
+    13,
+    1114,
+    783,
+    11,
+    314,
+    655,
+    1414,
+    262,
+    2756,
+    13,
+    51613
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.15681340819910952,
+   "compression_ratio": 1.4672897196261683,
+   "no_speech_prob": 0.0009326327708549798,
+   "words": [
+    {
+     "word": " Blending",
+     "start": 2.9400000000000013,
+     "end": 3.5,
+     "probability": 0.9450449347496033
+    },
+    {
+     "word": " was",
+     "start": 3.5,
+     "end": 3.74,
+     "probability": 0.9870686531066895
+    },
+    {
+     "word": " harder",
+     "start": 3.74,
+     "end": 4.02,
+     "probability": 0.9934422969818115
+    },
+    {
+     "word": " than",
+     "start": 4.02,
+     "end": 4.22,
+     "probability": 0.9866476058959961
+    },
+    {
+     "word": " I",
+     "start": 4.22,
+     "end": 4.38,
+     "probability": 0.9313678741455078
+    },
+    {
+     "word": " expected.",
+     "start": 4.38,
+     "end": 4.82,
+     "probability": 0.9913231134414673
+    },
+    {
+     "word": " I",
+     "start": 6.08,
+     "end": 6.1,
+     "probability": 0.9904234409332275
+    },
+    {
+     "word": " wanted",
+     "start": 6.1,
+     "end": 6.26,
+     "probability": 0.9864940643310547
+    },
+    {
+     "word": " the",
+     "start": 6.26,
+     "end": 6.46,
+     "probability": 0.9775955080986023
+    },
+    {
+     "word": " planet",
+     "start": 6.46,
+     "end": 6.6,
+     "probability": 0.9829148054122925
+    },
+    {
+     "word": " to",
+     "start": 6.6,
+     "end": 6.84,
+     "probability": 0.993390679359436
+    },
+    {
+     "word": " kind",
+     "start": 6.84,
+     "end": 6.98,
+     "probability": 0.8098043203353882
+    },
+    {
+     "word": " of",
+     "start": 6.98,
+     "end": 7.14,
+     "probability": 0.9938674569129944
+    },
+    {
+     "word": " melt",
+     "start": 7.14,
+     "end": 7.48,
+     "probability": 0.9539383053779602
+    },
+    {
+     "word": " into",
+     "start": 7.48,
+     "end": 7.92,
+     "probability": 0.9904707670211792
+    },
+    {
+     "word": " the",
+     "start": 7.92,
+     "end": 8.12,
+     "probability": 0.9925404191017151
+    },
+    {
+     "word": " fractal.",
+     "start": 8.12,
+     "end": 8.62,
+     "probability": 0.9890983402729034
+    },
+    {
+     "word": " If",
+     "start": 9.12,
+     "end": 9.28,
+     "probability": 0.916235089302063
+    },
+    {
+     "word": " you",
+     "start": 9.28,
+     "end": 9.36,
+     "probability": 0.9946963787078857
+    },
+    {
+     "word": " just",
+     "start": 9.36,
+     "end": 9.54,
+     "probability": 0.9759726524353027
+    },
+    {
+     "word": " mix",
+     "start": 9.54,
+     "end": 9.82,
+     "probability": 0.9764963984489441
+    },
+    {
+     "word": " the",
+     "start": 9.82,
+     "end": 10.08,
+     "probability": 0.9903095364570618
+    },
+    {
+     "word": " two,",
+     "start": 10.08,
+     "end": 10.3,
+     "probability": 0.9882506132125854
+    },
+    {
+     "word": " it",
+     "start": 10.46,
+     "end": 10.58,
+     "probability": 0.993707001209259
+    },
+    {
+     "word": " looks",
+     "start": 10.58,
+     "end": 10.76,
+     "probability": 0.9928427934646606
+    },
+    {
+     "word": " fine,",
+     "start": 10.76,
+     "end": 11.2,
+     "probability": 0.9963182210922241
+    },
+    {
+     "word": " but",
+     "start": 11.5,
+     "end": 11.86,
+     "probability": 0.9936431646347046
+    },
+    {
+     "word": " that",
+     "start": 11.86,
+     "end": 12.36,
+     "probability": 0.9077283143997192
+    },
+    {
+     "word": " how",
+     "start": 12.36,
+     "end": 12.82,
+     "probability": 0.477591872215271
+    },
+    {
+     "word": " far",
+     "start": 12.82,
+     "end": 13.12,
+     "probability": 0.7165348529815674
+    },
+    {
+     "word": " away",
+     "start": 13.12,
+     "end": 13.38,
+     "probability": 0.9947592616081238
+    },
+    {
+     "word": " answer",
+     "start": 13.38,
+     "end": 13.76,
+     "probability": 0.9808087348937988
+    },
+    {
+     "word": " stops",
+     "start": 13.76,
+     "end": 14.12,
+     "probability": 0.991477906703949
+    },
+    {
+     "word": " being",
+     "start": 14.12,
+     "end": 14.44,
+     "probability": 0.9955528378486633
+    },
+    {
+     "word": " honest.",
+     "start": 14.44,
+     "end": 14.94,
+     "probability": 0.9967778325080872
+    },
+    {
+     "word": " Trust",
+     "start": 15.84,
+     "end": 16.08,
+     "probability": 0.9850246906280518
+    },
+    {
+     "word": " it",
+     "start": 16.08,
+     "end": 16.36,
+     "probability": 0.9936777949333191
+    },
+    {
+     "word": " and",
+     "start": 16.36,
+     "end": 16.74,
+     "probability": 0.6049915552139282
+    },
+    {
+     "word": " the",
+     "start": 16.74,
+     "end": 16.94,
+     "probability": 0.9725631475448608
+    },
+    {
+     "word": " rays",
+     "start": 16.94,
+     "end": 17.08,
+     "probability": 0.9488410353660583
+    },
+    {
+     "word": " go",
+     "start": 17.08,
+     "end": 17.32,
+     "probability": 0.9788526892662048
+    },
+    {
+     "word": " straight",
+     "start": 17.32,
+     "end": 17.62,
+     "probability": 0.9978825449943542
+    },
+    {
+     "word": " through",
+     "start": 17.62,
+     "end": 17.84,
+     "probability": 0.992220938205719
+    },
+    {
+     "word": " walls.",
+     "start": 17.84,
+     "end": 18.2,
+     "probability": 0.9734867215156555
+    },
+    {
+     "word": " Play",
+     "start": 18.94,
+     "end": 19.18,
+     "probability": 0.989001989364624
+    },
+    {
+     "word": " it",
+     "start": 19.18,
+     "end": 19.28,
+     "probability": 0.9969111084938049
+    },
+    {
+     "word": " safe",
+     "start": 19.28,
+     "end": 19.54,
+     "probability": 0.9969171285629272
+    },
+    {
+     "word": " and",
+     "start": 19.54,
+     "end": 20.16,
+     "probability": 0.7973172068595886
+    },
+    {
+     "word": " those",
+     "start": 20.16,
+     "end": 20.38,
+     "probability": 0.9545202255249023
+    },
+    {
+     "word": " spots",
+     "start": 20.38,
+     "end": 20.78,
+     "probability": 0.9956924319267273
+    },
+    {
+     "word": " get",
+     "start": 20.78,
+     "end": 21.16,
+     "probability": 0.9825186729431152
+    },
+    {
+     "word": " about",
+     "start": 21.16,
+     "end": 21.54,
+     "probability": 0.9856756925582886
+    },
+    {
+     "word": " 3",
+     "start": 21.54,
+     "end": 21.96,
+     "probability": 0.2554316520690918
+    },
+    {
+     "word": " times",
+     "start": 21.96,
+     "end": 22.28,
+     "probability": 0.9032561779022217
+    },
+    {
+     "word": " slower.",
+     "start": 22.28,
+     "end": 22.7,
+     "probability": 0.9979744553565979
+    },
+    {
+     "word": " For",
+     "start": 23.6,
+     "end": 23.76,
+     "probability": 0.9857382774353027
+    },
+    {
+     "word": " now,",
+     "start": 23.76,
+     "end": 23.98,
+     "probability": 0.9988604784011841
+    },
+    {
+     "word": " I",
+     "start": 24.3,
+     "end": 24.36,
+     "probability": 0.9169423580169678
+    },
+    {
+     "word": " just",
+     "start": 24.36,
+     "end": 24.56,
+     "probability": 0.7651003003120422
+    },
+    {
+     "word": " pay",
+     "start": 24.56,
+     "end": 24.78,
+     "probability": 0.418109267950058
+    },
+    {
+     "word": " the",
+     "start": 24.78,
+     "end": 25.02,
+     "probability": 0.9746823906898499
+    },
+    {
+     "word": " price.",
+     "start": 25.02,
+     "end": 25.3,
+     "probability": 0.9976811408996582
+    }
+   ]
+  }
+ ],
+ "language": "en"
+}

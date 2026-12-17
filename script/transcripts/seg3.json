@@ -1,0 +1,507 @@
+{
+ "text": " So instead I use a rendering method called raymarching. For every pixel I send out a ray into the world. And the world is basically one function that answers one question. How far am I from the nearest surface? If the answer is 10 meters, the ray can safely jump 10 meters. Then it asks again and jumps again until it hits something.",
+ "segments": [
+  {
+   "id": 0,
+   "seek": 0,
+   "start": 0.0,
+   "end": 7.74,
+   "text": " So instead I use a rendering method called raymarching. For every pixel I send out a ray into the world.",
+   "tokens": [
+    50363,
+    1406,
+    2427,
+    314,
+    779,
+    257,
+    14837,
+    2446,
+    1444,
+    26842,
+    76,
+    38270,
+    13,
+    1114,
+    790,
+    17465,
+    314,
+    3758,
+    503,
+    257,
+    26842,
+    656,
+    262,
+    995,
+    13,
+    50763
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.1276623327520829,
+   "compression_ratio": 1.5633802816901408,
+   "no_speech_prob": 0.0009181853383779526,
+   "words": [
+    {
+     "word": " So",
+     "start": 0.0,
+     "end": 0.78,
+     "probability": 0.7893338203430176
+    },
+    {
+     "word": " instead",
+     "start": 0.78,
+     "end": 1.1,
+     "probability": 0.8348875045776367
+    },
+    {
+     "word": " I",
+     "start": 1.1,
+     "end": 1.52,
+     "probability": 0.6509624719619751
+    },
+    {
+     "word": " use",
+     "start": 1.52,
+     "end": 1.82,
+     "probability": 0.9753411412239075
+    },
+    {
+     "word": " a",
+     "start": 1.82,
+     "end": 2.06,
+     "probability": 0.976439356803894
+    },
+    {
+     "word": " rendering",
+     "start": 2.06,
+     "end": 2.3,
+     "probability": 0.9912275671958923
+    },
+    {
+     "word": " method",
+     "start": 2.3,
+     "end": 2.74,
+     "probability": 0.9950382113456726
+    },
+    {
+     "word": " called",
+     "start": 2.74,
+     "end": 3.32,
+     "probability": 0.9762094616889954
+    },
+    {
+     "word": " raymarching.",
+     "start": 3.32,
+     "end": 3.92,
+     "probability": 0.47767017781734467
+    },
+    {
+     "word": " For",
+     "start": 4.68,
+     "end": 5.28,
+     "probability": 0.973118245601654
+    },
+    {
+     "word": " every",
+     "start": 5.28,
+     "end": 5.54,
+     "probability": 0.9917565584182739
+    },
+    {
+     "word": " pixel",
+     "start": 5.54,
+     "end": 5.82,
+     "probability": 0.9850313663482666
+    },
+    {
+     "word": " I",
+     "start": 5.82,
+     "end": 6.22,
+     "probability": 0.688984215259552
+    },
+    {
+     "word": " send",
+     "start": 6.22,
+     "end": 6.42,
+     "probability": 0.9913883805274963
+    },
+    {
+     "word": " out",
+     "start": 6.42,
+     "end": 6.6,
+     "probability": 0.9567518830299377
+    },
+    {
+     "word": " a",
+     "start": 6.6,
+     "end": 6.74,
+     "probability": 0.9818846583366394
+    },
+    {
+     "word": " ray",
+     "start": 6.74,
+     "end": 6.96,
+     "probability": 0.9750801920890808
+    },
+    {
+     "word": " into",
+     "start": 6.96,
+     "end": 7.34,
+     "probability": 0.9722204804420471
+    },
+    {
+     "word": " the",
+     "start": 7.34,
+     "end": 7.5,
+     "probability": 0.9956432580947876
+    },
+    {
+     "word": " world.",
+     "start": 7.5,
+     "end": 7.74,
+     "probability": 0.9941051006317139
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "seek": 0,
+   "start": 8.92,
+   "end": 15.02,
+   "text": " And the world is basically one function that answers one question. How far am I from the nearest surface?",
+   "tokens": [
+    50763,
+    843,
+    262,
+    995,
+    318,
+    6209,
+    530,
+    2163,
+    326,
+    7429,
+    530,
+    1808,
+    13,
+    1374,
+    1290,
+    716,
+    314,
+    422,
+    262,
+    16936,
+    4417,
+    30,
+    51113
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.1276623327520829,
+   "compression_ratio": 1.5633802816901408,
+   "no_speech_prob": 0.0009181853383779526,
+   "words": [
+    {
+     "word": " And",
+     "start": 8.92,
+     "end": 9.24,
+     "probability": 0.8657346963882446
+    },
+    {
+     "word": " the",
+     "start": 9.24,
+     "end": 9.38,
+     "probability": 0.9740007519721985
+    },
+    {
+     "word": " world",
+     "start": 9.38,
+     "end": 9.5,
+     "probability": 0.9967928528785706
+    },
+    {
+     "word": " is",
+     "start": 9.5,
+     "end": 9.66,
+     "probability": 0.9468823671340942
+    },
+    {
+     "word": " basically",
+     "start": 9.66,
+     "end": 9.94,
+     "probability": 0.9927983283996582
+    },
+    {
+     "word": " one",
+     "start": 9.94,
+     "end": 10.3,
+     "probability": 0.9891315698623657
+    },
+    {
+     "word": " function",
+     "start": 10.3,
+     "end": 10.7,
+     "probability": 0.9981666803359985
+    },
+    {
+     "word": " that",
+     "start": 10.7,
+     "end": 10.88,
+     "probability": 0.9798413515090942
+    },
+    {
+     "word": " answers",
+     "start": 10.88,
+     "end": 11.24,
+     "probability": 0.9906026124954224
+    },
+    {
+     "word": " one",
+     "start": 11.24,
+     "end": 11.82,
+     "probability": 0.9838465452194214
+    },
+    {
+     "word": " question.",
+     "start": 11.82,
+     "end": 12.32,
+     "probability": 0.9974141120910645
+    },
+    {
+     "word": " How",
+     "start": 13.04,
+     "end": 13.2,
+     "probability": 0.7449051737785339
+    },
+    {
+     "word": " far",
+     "start": 13.2,
+     "end": 13.56,
+     "probability": 0.9988056421279907
+    },
+    {
+     "word": " am",
+     "start": 13.56,
+     "end": 13.74,
+     "probability": 0.9884679913520813
+    },
+    {
+     "word": " I",
+     "start": 13.74,
+     "end": 13.9,
+     "probability": 0.9861226081848145
+    },
+    {
+     "word": " from",
+     "start": 13.9,
+     "end": 14.2,
+     "probability": 0.9949197173118591
+    },
+    {
+     "word": " the",
+     "start": 14.2,
+     "end": 14.36,
+     "probability": 0.9955111742019653
+    },
+    {
+     "word": " nearest",
+     "start": 14.36,
+     "end": 14.54,
+     "probability": 0.9988551139831543
+    },
+    {
+     "word": " surface?",
+     "start": 14.54,
+     "end": 15.02,
+     "probability": 0.9936829805374146
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "seek": 0,
+   "start": 16.14,
+   "end": 24.7,
+   "text": " If the answer is 10 meters, the ray can safely jump 10 meters. Then it asks again and jumps again until it hits something.",
+   "tokens": [
+    51113,
+    1002,
+    262,
+    3280,
+    318,
+    838,
+    10700,
+    11,
+    262,
+    26842,
+    460,
+    11512,
+    4391,
+    838,
+    10700,
+    13,
+    3244,
+    340,
+    7893,
+    757,
+    290,
+    18045,
+    757,
+    1566,
+    340,
+    7127,
+    1223,
+    13,
+    51613
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.1276623327520829,
+   "compression_ratio": 1.5633802816901408,
+   "no_speech_prob": 0.0009181853383779526,
+   "words": [
+    {
+     "word": " If",
+     "start": 16.14,
+     "end": 16.42,
+     "probability": 0.9860120415687561
+    },
+    {
+     "word": " the",
+     "start": 16.42,
+     "end": 16.58,
+     "probability": 0.9493601322174072
+    },
+    {
+     "word": " answer",
+     "start": 16.58,
+     "end": 16.78,
+     "probability": 0.9684348702430725
+    },
+    {
+     "word": " is",
+     "start": 16.78,
+     "end": 17.1,
+     "probability": 0.9582894444465637
+    },
+    {
+     "word": " 10",
+     "start": 17.1,
+     "end": 17.38,
+     "probability": 0.8187645673751831
+    },
+    {
+     "word": " meters,",
+     "start": 17.38,
+     "end": 17.7,
+     "probability": 0.888521671295166
+    },
+    {
+     "word": " the",
+     "start": 18.78,
+     "end": 18.96,
+     "probability": 0.9825122356414795
+    },
+    {
+     "word": " ray",
+     "start": 18.96,
+     "end": 19.1,
+     "probability": 0.9950361847877502
+    },
+    {
+     "word": " can",
+     "start": 19.1,
+     "end": 19.28,
+     "probability": 0.996076762676239
+    },
+    {
+     "word": " safely",
+     "start": 19.28,
+     "end": 19.58,
+     "probability": 0.9993388056755066
+    },
+    {
+     "word": " jump",
+     "start": 19.58,
+     "end": 19.84,
+     "probability": 0.9930423498153687
+    },
+    {
+     "word": " 10",
+     "start": 19.84,
+     "end": 20.3,
+     "probability": 0.9552291035652161
+    },
+    {
+     "word": " meters.",
+     "start": 20.3,
+     "end": 20.68,
+     "probability": 0.9900355935096741
+    },
+    {
+     "word": " Then",
+     "start": 21.3,
+     "end": 21.58,
+     "probability": 0.9804263114929199
+    },
+    {
+     "word": " it",
+     "start": 21.58,
+     "end": 21.68,
+     "probability": 0.9882110953330994
+    },
+    {
+     "word": " asks",
+     "start": 21.68,
+     "end": 21.92,
+     "probability": 0.9940279722213745
+    },
+    {
+     "word": " again",
+     "start": 21.92,
+     "end": 22.3,
+     "probability": 0.996473491191864
+    },
+    {
+     "word": " and",
+     "start": 22.3,
+     "end": 22.66,
+     "probability": 0.8618486523628235
+    },
+    {
+     "word": " jumps",
+     "start": 22.66,
+     "end": 22.9,
+     "probability": 0.9954096674919128
+    },
+    {
+     "word": " again",
+     "start": 22.9,
+     "end": 23.36,
+     "probability": 0.997645914554596
+    },
+    {
+     "word": " until",
+     "start": 23.36,
+     "end": 24.04,
+     "probability": 0.9360547065734863
+    },
+    {
+     "word": " it",
+     "start": 24.04,
+     "end": 24.22,
+     "probability": 0.9859588742256165
+    },
+    {
+     "word": " hits",
+     "start": 24.22,
+     "end": 24.4,
+     "probability": 0.9887723326683044
+    },
+    {
+     "word": " something.",
+     "start": 24.4,
+     "end": 24.7,
+     "probability": 0.9985718727111816
+    }
+   ]
+  }
+ ],
+ "language": "en"
+}

@@ -1,0 +1,435 @@
+{
+ "text": " The fractals themselves are surprisingly simple. You take space and fold it, kind of like paper. Mirror it here, turn it inside out there, scale it up, and then just repeat that a bunch of times. Each fold is like a building block, so I can swap them out and get a totally different shape.",
+ "segments": [
+  {
+   "id": 0,
+   "seek": 0,
+   "start": 3.1199999999999974,
+   "end": 15.68,
+   "text": " The fractals themselves are surprisingly simple. You take space and fold it, kind of like paper. Mirror it here, turn it inside out there, scale it up, and then just repeat that a bunch of times.",
+   "tokens": [
+    50363,
+    383,
+    12999,
+    874,
+    2405,
+    389,
+    12362,
+    2829,
+    13,
+    921,
+    1011,
+    2272,
+    290,
+    5591,
+    340,
+    11,
+    1611,
+    286,
+    588,
+    3348,
+    13,
+    17918,
+    340,
+    994,
+    11,
+    1210,
+    340,
+    2641,
+    503,
+    612,
+    11,
+    5046,
+    340,
+    510,
+    11,
+    290,
+    788,
+    655,
+    9585,
+    326,
+    257,
+    7684,
+    286,
+    1661,
+    13,
+    51163
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.1257261276245117,
+   "compression_ratio": 1.4896907216494846,
+   "no_speech_prob": 0.0013353581307455897,
+   "words": [
+    {
+     "word": " The",
+     "start": 3.1199999999999974,
+     "end": 3.58,
+     "probability": 0.9358067512512207
+    },
+    {
+     "word": " fractals",
+     "start": 3.58,
+     "end": 3.96,
+     "probability": 0.9958354532718658
+    },
+    {
+     "word": " themselves",
+     "start": 3.96,
+     "end": 4.34,
+     "probability": 0.980127215385437
+    },
+    {
+     "word": " are",
+     "start": 4.34,
+     "end": 4.8,
+     "probability": 0.99574214220047
+    },
+    {
+     "word": " surprisingly",
+     "start": 4.8,
+     "end": 5.3,
+     "probability": 0.9839354753494263
+    },
+    {
+     "word": " simple.",
+     "start": 5.3,
+     "end": 5.84,
+     "probability": 0.9977492690086365
+    },
+    {
+     "word": " You",
+     "start": 6.78,
+     "end": 6.86,
+     "probability": 0.9542533159255981
+    },
+    {
+     "word": " take",
+     "start": 6.86,
+     "end": 7.02,
+     "probability": 0.9932271838188171
+    },
+    {
+     "word": " space",
+     "start": 7.02,
+     "end": 7.36,
+     "probability": 0.9781743288040161
+    },
+    {
+     "word": " and",
+     "start": 7.36,
+     "end": 7.68,
+     "probability": 0.9712391495704651
+    },
+    {
+     "word": " fold",
+     "start": 7.68,
+     "end": 7.94,
+     "probability": 0.9847956895828247
+    },
+    {
+     "word": " it,",
+     "start": 7.94,
+     "end": 8.26,
+     "probability": 0.9851624369621277
+    },
+    {
+     "word": " kind",
+     "start": 8.52,
+     "end": 8.64,
+     "probability": 0.6228980422019958
+    },
+    {
+     "word": " of",
+     "start": 8.64,
+     "end": 8.76,
+     "probability": 0.9962102174758911
+    },
+    {
+     "word": " like",
+     "start": 8.76,
+     "end": 9.04,
+     "probability": 0.9953935146331787
+    },
+    {
+     "word": " paper.",
+     "start": 9.04,
+     "end": 9.54,
+     "probability": 0.9845975637435913
+    },
+    {
+     "word": " Mirror",
+     "start": 10.74,
+     "end": 10.92,
+     "probability": 0.979327380657196
+    },
+    {
+     "word": " it",
+     "start": 10.92,
+     "end": 11.14,
+     "probability": 0.9936582446098328
+    },
+    {
+     "word": " here,",
+     "start": 11.14,
+     "end": 11.46,
+     "probability": 0.9883056879043579
+    },
+    {
+     "word": " turn",
+     "start": 11.68,
+     "end": 11.8,
+     "probability": 0.9930434226989746
+    },
+    {
+     "word": " it",
+     "start": 11.8,
+     "end": 11.96,
+     "probability": 0.9941781759262085
+    },
+    {
+     "word": " inside",
+     "start": 11.96,
+     "end": 12.26,
+     "probability": 0.9945001602172852
+    },
+    {
+     "word": " out",
+     "start": 12.26,
+     "end": 12.48,
+     "probability": 0.9341420531272888
+    },
+    {
+     "word": " there,",
+     "start": 12.48,
+     "end": 12.86,
+     "probability": 0.9913444519042969
+    },
+    {
+     "word": " scale",
+     "start": 13.0,
+     "end": 13.22,
+     "probability": 0.9888916611671448
+    },
+    {
+     "word": " it",
+     "start": 13.22,
+     "end": 13.42,
+     "probability": 0.9972902536392212
+    },
+    {
+     "word": " up,",
+     "start": 13.42,
+     "end": 13.62,
+     "probability": 0.9982826709747314
+    },
+    {
+     "word": " and",
+     "start": 13.84,
+     "end": 14.06,
+     "probability": 0.9921934604644775
+    },
+    {
+     "word": " then",
+     "start": 14.06,
+     "end": 14.18,
+     "probability": 0.9763554930686951
+    },
+    {
+     "word": " just",
+     "start": 14.18,
+     "end": 14.4,
+     "probability": 0.991435706615448
+    },
+    {
+     "word": " repeat",
+     "start": 14.4,
+     "end": 14.72,
+     "probability": 0.9991551637649536
+    },
+    {
+     "word": " that",
+     "start": 14.72,
+     "end": 14.94,
+     "probability": 0.989403247833252
+    },
+    {
+     "word": " a",
+     "start": 14.94,
+     "end": 15.02,
+     "probability": 0.9943906664848328
+    },
+    {
+     "word": " bunch",
+     "start": 15.02,
+     "end": 15.14,
+     "probability": 0.9987754225730896
+    },
+    {
+     "word": " of",
+     "start": 15.14,
+     "end": 15.32,
+     "probability": 0.9969412684440613
+    },
+    {
+     "word": " times.",
+     "start": 15.32,
+     "end": 15.68,
+     "probability": 0.9987573623657227
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "seek": 0,
+   "start": 16.66,
+   "end": 21.18,
+   "text": " Each fold is like a building block, so I can swap them out and get a totally different shape.",
+   "tokens": [
+    51163,
+    5501,
+    5591,
+    318,
+    588,
+    257,
+    2615,
+    2512,
+    11,
+    523,
+    314,
+    460,
+    16075,
+    606,
+    503,
+    290,
+    651,
+    257,
+    6635,
+    1180,
+    5485,
+    13,
+    51463
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.1257261276245117,
+   "compression_ratio": 1.4896907216494846,
+   "no_speech_prob": 0.0013353581307455897,
+   "words": [
+    {
+     "word": " Each",
+     "start": 16.66,
+     "end": 16.8,
+     "probability": 0.9974083304405212
+    },
+    {
+     "word": " fold",
+     "start": 16.8,
+     "end": 17.16,
+     "probability": 0.9940786361694336
+    },
+    {
+     "word": " is",
+     "start": 17.16,
+     "end": 17.42,
+     "probability": 0.9973721504211426
+    },
+    {
+     "word": " like",
+     "start": 17.42,
+     "end": 17.58,
+     "probability": 0.9869433641433716
+    },
+    {
+     "word": " a",
+     "start": 17.58,
+     "end": 17.72,
+     "probability": 0.9971051812171936
+    },
+    {
+     "word": " building",
+     "start": 17.72,
+     "end": 17.96,
+     "probability": 0.9982499480247498
+    },
+    {
+     "word": " block,",
+     "start": 17.96,
+     "end": 18.28,
+     "probability": 0.98333340883255
+    },
+    {
+     "word": " so",
+     "start": 18.4,
+     "end": 18.64,
+     "probability": 0.9923228025436401
+    },
+    {
+     "word": " I",
+     "start": 18.64,
+     "end": 18.92,
+     "probability": 0.9529577493667603
+    },
+    {
+     "word": " can",
+     "start": 18.92,
+     "end": 19.04,
+     "probability": 0.995797872543335
+    },
+    {
+     "word": " swap",
+     "start": 19.04,
+     "end": 19.32,
+     "probability": 0.9961769580841064
+    },
+    {
+     "word": " them",
+     "start": 19.32,
+     "end": 19.52,
+     "probability": 0.995991051197052
+    },
+    {
+     "word": " out",
+     "start": 19.52,
+     "end": 19.76,
+     "probability": 0.9987088441848755
+    },
+    {
+     "word": " and",
+     "start": 19.76,
+     "end": 19.98,
+     "probability": 0.9712498188018799
+    },
+    {
+     "word": " get",
+     "start": 19.98,
+     "end": 20.14,
+     "probability": 0.99835205078125
+    },
+    {
+     "word": " a",
+     "start": 20.14,
+     "end": 20.34,
+     "probability": 0.9883092641830444
+    },
+    {
+     "word": " totally",
+     "start": 20.34,
+     "end": 20.56,
+     "probability": 0.9967038035392761
+    },
+    {
+     "word": " different",
+     "start": 20.56,
+     "end": 20.88,
+     "probability": 0.9992673993110657
+    },
+    {
+     "word": " shape.",
+     "start": 20.88,
+     "end": 21.18,
+     "probability": 0.9995498061180115
+    }
+   ]
+  }
+ ],
+ "language": "en"
+}

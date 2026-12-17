@@ -1,0 +1,259 @@
+{
+ "text": " So this is a planet. It's about 10 kilometres across and nothing here was built by hand. The hills, the valleys, the huge fractals, they're all coming out of math.",
+ "segments": [
+  {
+   "id": 0,
+   "seek": 0,
+   "start": 2.9199999999999995,
+   "end": 9.52,
+   "text": " So this is a planet. It's about 10 kilometres across and nothing here was built by hand.",
+   "tokens": [
+    50363,
+    1406,
+    428,
+    318,
+    257,
+    5440,
+    13,
+    632,
+    338,
+    546,
+    838,
+    23990,
+    1973,
+    290,
+    2147,
+    994,
+    373,
+    3170,
+    416,
+    1021,
+    13,
+    50713
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.21113038063049316,
+   "compression_ratio": 1.2936507936507937,
+   "no_speech_prob": 0.00937590841203928,
+   "words": [
+    {
+     "word": " So",
+     "start": 2.9199999999999995,
+     "end": 3.56,
+     "probability": 0.8234594464302063
+    },
+    {
+     "word": " this",
+     "start": 3.56,
+     "end": 3.88,
+     "probability": 0.7711943984031677
+    },
+    {
+     "word": " is",
+     "start": 3.88,
+     "end": 4.06,
+     "probability": 0.9933331608772278
+    },
+    {
+     "word": " a",
+     "start": 4.06,
+     "end": 4.18,
+     "probability": 0.972371518611908
+    },
+    {
+     "word": " planet.",
+     "start": 4.18,
+     "end": 4.5,
+     "probability": 0.9967690706253052
+    },
+    {
+     "word": " It's",
+     "start": 5.4,
+     "end": 5.5,
+     "probability": 0.9494887888431549
+    },
+    {
+     "word": " about",
+     "start": 5.5,
+     "end": 5.8,
+     "probability": 0.9955429434776306
+    },
+    {
+     "word": " 10",
+     "start": 5.8,
+     "end": 6.26,
+     "probability": 0.7640314698219299
+    },
+    {
+     "word": " kilometres",
+     "start": 6.26,
+     "end": 6.6,
+     "probability": 0.2191343456506729
+    },
+    {
+     "word": " across",
+     "start": 6.6,
+     "end": 7.12,
+     "probability": 0.9924777150154114
+    },
+    {
+     "word": " and",
+     "start": 7.12,
+     "end": 7.82,
+     "probability": 0.5714746117591858
+    },
+    {
+     "word": " nothing",
+     "start": 7.82,
+     "end": 8.1,
+     "probability": 0.9944972395896912
+    },
+    {
+     "word": " here",
+     "start": 8.1,
+     "end": 8.4,
+     "probability": 0.9769725799560547
+    },
+    {
+     "word": " was",
+     "start": 8.4,
+     "end": 8.56,
+     "probability": 0.9919776916503906
+    },
+    {
+     "word": " built",
+     "start": 8.56,
+     "end": 8.82,
+     "probability": 0.9953128099441528
+    },
+    {
+     "word": " by",
+     "start": 8.82,
+     "end": 9.12,
+     "probability": 0.9981022477149963
+    },
+    {
+     "word": " hand.",
+     "start": 9.12,
+     "end": 9.52,
+     "probability": 0.9987307190895081
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "seek": 0,
+   "start": 10.68,
+   "end": 16.08,
+   "text": " The hills, the valleys, the huge fractals, they're all coming out of math.",
+   "tokens": [
+    50713,
+    383,
+    18639,
+    11,
+    262,
+    43088,
+    11,
+    262,
+    3236,
+    12999,
+    874,
+    11,
+    484,
+    821,
+    477,
+    2406,
+    503,
+    286,
+    10688,
+    13,
+    51063
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.21113038063049316,
+   "compression_ratio": 1.2936507936507937,
+   "no_speech_prob": 0.00937590841203928,
+   "words": [
+    {
+     "word": " The",
+     "start": 10.68,
+     "end": 10.8,
+     "probability": 0.9830569624900818
+    },
+    {
+     "word": " hills,",
+     "start": 10.8,
+     "end": 11.08,
+     "probability": 0.9944950938224792
+    },
+    {
+     "word": " the",
+     "start": 11.46,
+     "end": 11.46,
+     "probability": 0.9941394329071045
+    },
+    {
+     "word": " valleys,",
+     "start": 11.46,
+     "end": 11.84,
+     "probability": 0.9909902811050415
+    },
+    {
+     "word": " the",
+     "start": 12.64,
+     "end": 12.98,
+     "probability": 0.9823451638221741
+    },
+    {
+     "word": " huge",
+     "start": 12.98,
+     "end": 13.3,
+     "probability": 0.9972244501113892
+    },
+    {
+     "word": " fractals,",
+     "start": 13.3,
+     "end": 13.96,
+     "probability": 0.9978086054325104
+    },
+    {
+     "word": " they're",
+     "start": 14.44,
+     "end": 14.78,
+     "probability": 0.9413981139659882
+    },
+    {
+     "word": " all",
+     "start": 14.78,
+     "end": 15.08,
+     "probability": 0.9957429766654968
+    },
+    {
+     "word": " coming",
+     "start": 15.08,
+     "end": 15.38,
+     "probability": 0.9977360963821411
+    },
+    {
+     "word": " out",
+     "start": 15.38,
+     "end": 15.66,
+     "probability": 0.9969267249107361
+    },
+    {
+     "word": " of",
+     "start": 15.66,
+     "end": 15.78,
+     "probability": 0.9989309906959534
+    },
+    {
+     "word": " math.",
+     "start": 15.78,
+     "end": 16.08,
+     "probability": 0.6759116053581238
+    }
+   ]
+  }
+ ],
+ "language": "en"
+}

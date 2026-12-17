@@ -1,0 +1,499 @@
+{
+ "text": " This isn't my first try. In 2021, I made a prototype in Unreal Engine using voxels. It sort of worked, but it was stuck inside one engine and one plugin. So this time I wrote my own core that doesn't care which engine draws it. The same math runs on the graphics card for what you see and on the process of your physics.",
+ "segments": [
+  {
+   "id": 0,
+   "seek": 0,
+   "start": 2.0,
+   "end": 12.92,
+   "text": " This isn't my first try. In 2021, I made a prototype in Unreal Engine using voxels. It sort of worked, but it was stuck inside one engine and one plugin.",
+   "tokens": [
+    50363,
+    770,
+    2125,
+    470,
+    616,
+    717,
+    1949,
+    13,
+    554,
+    33448,
+    11,
+    314,
+    925,
+    257,
+    14879,
+    287,
+    42536,
+    7117,
+    1262,
+    410,
+    1140,
+    1424,
+    13,
+    632,
+    3297,
+    286,
+    3111,
+    11,
+    475,
+    340,
+    373,
+    7819,
+    2641,
+    530,
+    3113,
+    290,
+    530,
+    13877,
+    13,
+    51013
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.12858034372329713,
+   "compression_ratio": 1.4953271028037383,
+   "no_speech_prob": 0.002757592359557748,
+   "words": [
+    {
+     "word": " This",
+     "start": 2.0,
+     "end": 2.56,
+     "probability": 0.9429180026054382
+    },
+    {
+     "word": " isn't",
+     "start": 2.56,
+     "end": 2.92,
+     "probability": 0.9316849708557129
+    },
+    {
+     "word": " my",
+     "start": 2.92,
+     "end": 3.14,
+     "probability": 0.9876954555511475
+    },
+    {
+     "word": " first",
+     "start": 3.14,
+     "end": 3.42,
+     "probability": 0.9971544742584229
+    },
+    {
+     "word": " try.",
+     "start": 3.42,
+     "end": 3.82,
+     "probability": 0.9935749173164368
+    },
+    {
+     "word": " In",
+     "start": 4.68,
+     "end": 4.92,
+     "probability": 0.981012761592865
+    },
+    {
+     "word": " 2021,",
+     "start": 4.92,
+     "end": 5.34,
+     "probability": 0.9943027496337891
+    },
+    {
+     "word": " I",
+     "start": 5.34,
+     "end": 5.74,
+     "probability": 0.9967558979988098
+    },
+    {
+     "word": " made",
+     "start": 5.74,
+     "end": 5.86,
+     "probability": 0.9954496026039124
+    },
+    {
+     "word": " a",
+     "start": 5.86,
+     "end": 6.0,
+     "probability": 0.9980777502059937
+    },
+    {
+     "word": " prototype",
+     "start": 6.0,
+     "end": 6.4,
+     "probability": 0.997697651386261
+    },
+    {
+     "word": " in",
+     "start": 6.4,
+     "end": 6.66,
+     "probability": 0.8690162897109985
+    },
+    {
+     "word": " Unreal",
+     "start": 6.66,
+     "end": 7.04,
+     "probability": 0.9865206480026245
+    },
+    {
+     "word": " Engine",
+     "start": 7.04,
+     "end": 7.32,
+     "probability": 0.9917940497398376
+    },
+    {
+     "word": " using",
+     "start": 7.32,
+     "end": 7.7,
+     "probability": 0.952244758605957
+    },
+    {
+     "word": " voxels.",
+     "start": 7.7,
+     "end": 8.26,
+     "probability": 0.7104411472876867
+    },
+    {
+     "word": " It",
+     "start": 8.94,
+     "end": 9.16,
+     "probability": 0.9903440475463867
+    },
+    {
+     "word": " sort",
+     "start": 9.16,
+     "end": 9.42,
+     "probability": 0.9532020688056946
+    },
+    {
+     "word": " of",
+     "start": 9.42,
+     "end": 9.58,
+     "probability": 0.9889814853668213
+    },
+    {
+     "word": " worked,",
+     "start": 9.58,
+     "end": 9.9,
+     "probability": 0.9925581216812134
+    },
+    {
+     "word": " but",
+     "start": 10.04,
+     "end": 10.38,
+     "probability": 0.9981825351715088
+    },
+    {
+     "word": " it",
+     "start": 10.38,
+     "end": 10.76,
+     "probability": 0.9807403683662415
+    },
+    {
+     "word": " was",
+     "start": 10.76,
+     "end": 10.88,
+     "probability": 0.9890730977058411
+    },
+    {
+     "word": " stuck",
+     "start": 10.88,
+     "end": 11.1,
+     "probability": 0.9971625208854675
+    },
+    {
+     "word": " inside",
+     "start": 11.1,
+     "end": 11.42,
+     "probability": 0.9929109215736389
+    },
+    {
+     "word": " one",
+     "start": 11.42,
+     "end": 11.68,
+     "probability": 0.9875051975250244
+    },
+    {
+     "word": " engine",
+     "start": 11.68,
+     "end": 12.02,
+     "probability": 0.9367514252662659
+    },
+    {
+     "word": " and",
+     "start": 12.02,
+     "end": 12.46,
+     "probability": 0.9652155041694641
+    },
+    {
+     "word": " one",
+     "start": 12.46,
+     "end": 12.68,
+     "probability": 0.9864740371704102
+    },
+    {
+     "word": " plugin.",
+     "start": 12.68,
+     "end": 12.92,
+     "probability": 0.937140703201294
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "seek": 0,
+   "start": 13.88,
+   "end": 23.9,
+   "text": " So this time I wrote my own core that doesn't care which engine draws it. The same math runs on the graphics card for what you see and on the process of your physics.",
+   "tokens": [
+    51013,
+    1406,
+    428,
+    640,
+    314,
+    2630,
+    616,
+    898,
+    4755,
+    326,
+    1595,
+    470,
+    1337,
+    543,
+    3113,
+    14293,
+    340,
+    13,
+    383,
+    976,
+    10688,
+    4539,
+    319,
+    262,
+    9382,
+    2657,
+    329,
+    644,
+    345,
+    766,
+    290,
+    319,
+    262,
+    1429,
+    286,
+    534,
+    11887,
+    13,
+    51563
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.12858034372329713,
+   "compression_ratio": 1.4953271028037383,
+   "no_speech_prob": 0.002757592359557748,
+   "words": [
+    {
+     "word": " So",
+     "start": 13.88,
+     "end": 14.22,
+     "probability": 0.9625970721244812
+    },
+    {
+     "word": " this",
+     "start": 14.22,
+     "end": 14.46,
+     "probability": 0.9000171422958374
+    },
+    {
+     "word": " time",
+     "start": 14.46,
+     "end": 14.78,
+     "probability": 0.9995375871658325
+    },
+    {
+     "word": " I",
+     "start": 14.78,
+     "end": 15.0,
+     "probability": 0.46013426780700684
+    },
+    {
+     "word": " wrote",
+     "start": 15.0,
+     "end": 15.16,
+     "probability": 0.9979664087295532
+    },
+    {
+     "word": " my",
+     "start": 15.16,
+     "end": 15.34,
+     "probability": 0.9972820281982422
+    },
+    {
+     "word": " own",
+     "start": 15.34,
+     "end": 15.5,
+     "probability": 0.9990710020065308
+    },
+    {
+     "word": " core",
+     "start": 15.5,
+     "end": 15.74,
+     "probability": 0.8427765369415283
+    },
+    {
+     "word": " that",
+     "start": 15.74,
+     "end": 15.96,
+     "probability": 0.9868582487106323
+    },
+    {
+     "word": " doesn't",
+     "start": 15.96,
+     "end": 16.32,
+     "probability": 0.9971179664134979
+    },
+    {
+     "word": " care",
+     "start": 16.32,
+     "end": 16.78,
+     "probability": 0.9935332536697388
+    },
+    {
+     "word": " which",
+     "start": 16.78,
+     "end": 17.04,
+     "probability": 0.9948346614837646
+    },
+    {
+     "word": " engine",
+     "start": 17.04,
+     "end": 17.36,
+     "probability": 0.9969784021377563
+    },
+    {
+     "word": " draws",
+     "start": 17.36,
+     "end": 17.72,
+     "probability": 0.9860500693321228
+    },
+    {
+     "word": " it.",
+     "start": 17.72,
+     "end": 18.02,
+     "probability": 0.9975780844688416
+    },
+    {
+     "word": " The",
+     "start": 18.84,
+     "end": 18.98,
+     "probability": 0.9215614199638367
+    },
+    {
+     "word": " same",
+     "start": 18.98,
+     "end": 19.18,
+     "probability": 0.99405837059021
+    },
+    {
+     "word": " math",
+     "start": 19.18,
+     "end": 19.48,
+     "probability": 0.9915289878845215
+    },
+    {
+     "word": " runs",
+     "start": 19.48,
+     "end": 19.74,
+     "probability": 0.9897833466529846
+    },
+    {
+     "word": " on",
+     "start": 19.74,
+     "end": 19.94,
+     "probability": 0.9712618589401245
+    },
+    {
+     "word": " the",
+     "start": 19.94,
+     "end": 20.08,
+     "probability": 0.9094832539558411
+    },
+    {
+     "word": " graphics",
+     "start": 20.08,
+     "end": 20.3,
+     "probability": 0.9836965203285217
+    },
+    {
+     "word": " card",
+     "start": 20.3,
+     "end": 20.72,
+     "probability": 0.9953622221946716
+    },
+    {
+     "word": " for",
+     "start": 20.72,
+     "end": 21.12,
+     "probability": 0.9876360297203064
+    },
+    {
+     "word": " what",
+     "start": 21.12,
+     "end": 21.4,
+     "probability": 0.9909432530403137
+    },
+    {
+     "word": " you",
+     "start": 21.4,
+     "end": 21.56,
+     "probability": 0.9990056157112122
+    },
+    {
+     "word": " see",
+     "start": 21.56,
+     "end": 21.86,
+     "probability": 0.9980539083480835
+    },
+    {
+     "word": " and",
+     "start": 21.86,
+     "end": 22.44,
+     "probability": 0.8213047385215759
+    },
+    {
+     "word": " on",
+     "start": 22.44,
+     "end": 22.88,
+     "probability": 0.9508481621742249
+    },
+    {
+     "word": " the",
+     "start": 22.88,
+     "end": 22.98,
+     "probability": 0.997748076915741
+    },
+    {
+     "word": " process",
+     "start": 22.98,
+     "end": 23.3,
+     "probability": 0.7449204921722412
+    },
+    {
+     "word": " of",
+     "start": 23.3,
+     "end": 23.52,
+     "probability": 0.9033476114273071
+    },
+    {
+     "word": " your",
+     "start": 23.52,
+     "end": 23.64,
+     "probability": 0.30501192808151245
+    },
+    {
+     "word": " physics.",
+     "start": 23.64,
+     "end": 23.9,
+     "probability": 0.9893052577972412
+    }
+   ]
+  }
+ ],
+ "language": "en"
+}

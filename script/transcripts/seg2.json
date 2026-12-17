@@ -1,0 +1,557 @@
+{
+ "text": " Games have been generating worlds for a long time. Minecraft makes endless worlds out of blocks, and No Man's Sky, which is honestly my biggest inspiration here, generates whole planets that you can fly down to. But both of them turn everything into triangles before they draw, and that's fine until you want detail that just keeps going, like this. You'd run out of triangles way before you run out of fractal.",
+ "segments": [
+  {
+   "id": 0,
+   "seek": 0,
+   "start": 4.079999999999997,
+   "end": 16.9,
+   "text": " Games have been generating worlds for a long time. Minecraft makes endless worlds out of blocks, and No Man's Sky, which is honestly my biggest inspiration here, generates whole planets that you can fly down to.",
+   "tokens": [
+    50363,
+    5776,
+    423,
+    587,
+    15453,
+    11621,
+    329,
+    257,
+    890,
+    640,
+    13,
+    24609,
+    1838,
+    13079,
+    11621,
+    503,
+    286,
+    7021,
+    11,
+    290,
+    1400,
+    1869,
+    338,
+    5274,
+    11,
+    543,
+    318,
+    12698,
+    616,
+    4094,
+    12141,
+    994,
+    11,
+    18616,
+    2187,
+    14705,
+    326,
+    345,
+    460,
+    6129,
+    866,
+    284,
+    13,
+    51213
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.13177400049955948,
+   "compression_ratio": 1.3612903225806452,
+   "no_speech_prob": 0.2949734926223755,
+   "words": [
+    {
+     "word": " Games",
+     "start": 4.079999999999997,
+     "end": 4.64,
+     "probability": 0.22005879878997803
+    },
+    {
+     "word": " have",
+     "start": 4.64,
+     "end": 4.86,
+     "probability": 0.9931755661964417
+    },
+    {
+     "word": " been",
+     "start": 4.86,
+     "end": 5.02,
+     "probability": 0.9770089983940125
+    },
+    {
+     "word": " generating",
+     "start": 5.02,
+     "end": 5.5,
+     "probability": 0.9838114380836487
+    },
+    {
+     "word": " worlds",
+     "start": 5.5,
+     "end": 5.78,
+     "probability": 0.9830003976821899
+    },
+    {
+     "word": " for",
+     "start": 5.78,
+     "end": 6.1,
+     "probability": 0.9943629503250122
+    },
+    {
+     "word": " a",
+     "start": 6.1,
+     "end": 6.2,
+     "probability": 0.9860715270042419
+    },
+    {
+     "word": " long",
+     "start": 6.2,
+     "end": 6.34,
+     "probability": 0.99435955286026
+    },
+    {
+     "word": " time.",
+     "start": 6.34,
+     "end": 7.0,
+     "probability": 0.9959715008735657
+    },
+    {
+     "word": " Minecraft",
+     "start": 7.72,
+     "end": 8.06,
+     "probability": 0.9675409197807312
+    },
+    {
+     "word": " makes",
+     "start": 8.06,
+     "end": 8.48,
+     "probability": 0.9593145251274109
+    },
+    {
+     "word": " endless",
+     "start": 8.48,
+     "end": 8.82,
+     "probability": 0.9986673593521118
+    },
+    {
+     "word": " worlds",
+     "start": 8.82,
+     "end": 9.14,
+     "probability": 0.9810613393783569
+    },
+    {
+     "word": " out",
+     "start": 9.14,
+     "end": 9.34,
+     "probability": 0.9848669171333313
+    },
+    {
+     "word": " of",
+     "start": 9.34,
+     "end": 9.6,
+     "probability": 0.9846056699752808
+    },
+    {
+     "word": " blocks,",
+     "start": 9.6,
+     "end": 9.78,
+     "probability": 0.9966830611228943
+    },
+    {
+     "word": " and",
+     "start": 10.42,
+     "end": 10.44,
+     "probability": 0.9865936040878296
+    },
+    {
+     "word": " No",
+     "start": 10.44,
+     "end": 10.6,
+     "probability": 0.013903570361435413
+    },
+    {
+     "word": " Man's",
+     "start": 10.6,
+     "end": 10.86,
+     "probability": 0.9387485086917877
+    },
+    {
+     "word": " Sky,",
+     "start": 10.86,
+     "end": 11.1,
+     "probability": 0.9986039996147156
+    },
+    {
+     "word": " which",
+     "start": 11.26,
+     "end": 11.44,
+     "probability": 0.9769344925880432
+    },
+    {
+     "word": " is",
+     "start": 11.44,
+     "end": 11.92,
+     "probability": 0.9621696472167969
+    },
+    {
+     "word": " honestly",
+     "start": 11.92,
+     "end": 12.44,
+     "probability": 0.9540802836418152
+    },
+    {
+     "word": " my",
+     "start": 12.44,
+     "end": 12.72,
+     "probability": 0.9870411157608032
+    },
+    {
+     "word": " biggest",
+     "start": 12.72,
+     "end": 13.04,
+     "probability": 0.9982421398162842
+    },
+    {
+     "word": " inspiration",
+     "start": 13.04,
+     "end": 13.64,
+     "probability": 0.996632993221283
+    },
+    {
+     "word": " here,",
+     "start": 13.64,
+     "end": 14.16,
+     "probability": 0.8907776474952698
+    },
+    {
+     "word": " generates",
+     "start": 14.64,
+     "end": 14.84,
+     "probability": 0.9935629367828369
+    },
+    {
+     "word": " whole",
+     "start": 14.84,
+     "end": 15.24,
+     "probability": 0.9791646003723145
+    },
+    {
+     "word": " planets",
+     "start": 15.24,
+     "end": 15.6,
+     "probability": 0.9956607222557068
+    },
+    {
+     "word": " that",
+     "start": 15.6,
+     "end": 15.82,
+     "probability": 0.862365186214447
+    },
+    {
+     "word": " you",
+     "start": 15.82,
+     "end": 15.92,
+     "probability": 0.9980523586273193
+    },
+    {
+     "word": " can",
+     "start": 15.92,
+     "end": 16.06,
+     "probability": 0.9904622435569763
+    },
+    {
+     "word": " fly",
+     "start": 16.06,
+     "end": 16.32,
+     "probability": 0.9988294243812561
+    },
+    {
+     "word": " down",
+     "start": 16.32,
+     "end": 16.58,
+     "probability": 0.9931598901748657
+    },
+    {
+     "word": " to.",
+     "start": 16.58,
+     "end": 16.9,
+     "probability": 0.9656102657318115
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "seek": 1690,
+   "start": 16.9,
+   "end": 31.38,
+   "text": " But both of them turn everything into triangles before they draw, and that's fine until you want detail that just keeps going, like this. You'd run out of triangles way before you run out of fractal.",
+   "tokens": [
+    50363,
+    887,
+    1111,
+    286,
+    606,
+    1210,
+    2279,
+    656,
+    44360,
+    878,
+    484,
+    3197,
+    11,
+    290,
+    326,
+    338,
+    3734,
+    1566,
+    345,
+    765,
+    3703,
+    326,
+    655,
+    7622,
+    1016,
+    11,
+    588,
+    428,
+    13,
+    921,
+    1549,
+    1057,
+    503,
+    286,
+    44360,
+    835,
+    878,
+    345,
+    1057,
+    503,
+    286,
+    12999,
+    282,
+    13,
+    51113
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.1119230208189591,
+   "compression_ratio": 1.4316546762589928,
+   "no_speech_prob": 0.8980087637901306,
+   "words": [
+    {
+     "word": " But",
+     "start": 16.9,
+     "end": 17.92,
+     "probability": 0.4471081793308258
+    },
+    {
+     "word": " both",
+     "start": 17.92,
+     "end": 18.32,
+     "probability": 0.9754425883293152
+    },
+    {
+     "word": " of",
+     "start": 18.32,
+     "end": 18.76,
+     "probability": 0.946574866771698
+    },
+    {
+     "word": " them",
+     "start": 18.76,
+     "end": 19.0,
+     "probability": 0.9970128536224365
+    },
+    {
+     "word": " turn",
+     "start": 19.0,
+     "end": 19.3,
+     "probability": 0.962652325630188
+    },
+    {
+     "word": " everything",
+     "start": 19.3,
+     "end": 19.66,
+     "probability": 0.9944990873336792
+    },
+    {
+     "word": " into",
+     "start": 19.66,
+     "end": 20.02,
+     "probability": 0.9897083640098572
+    },
+    {
+     "word": " triangles",
+     "start": 20.02,
+     "end": 20.62,
+     "probability": 0.9974365830421448
+    },
+    {
+     "word": " before",
+     "start": 20.62,
+     "end": 21.1,
+     "probability": 0.9872637391090393
+    },
+    {
+     "word": " they",
+     "start": 21.1,
+     "end": 21.3,
+     "probability": 0.9923214316368103
+    },
+    {
+     "word": " draw,",
+     "start": 21.3,
+     "end": 21.62,
+     "probability": 0.993644118309021
+    },
+    {
+     "word": " and",
+     "start": 22.06,
+     "end": 22.66,
+     "probability": 0.974772572517395
+    },
+    {
+     "word": " that's",
+     "start": 22.66,
+     "end": 22.96,
+     "probability": 0.972039520740509
+    },
+    {
+     "word": " fine",
+     "start": 22.96,
+     "end": 23.44,
+     "probability": 0.993232250213623
+    },
+    {
+     "word": " until",
+     "start": 23.44,
+     "end": 23.92,
+     "probability": 0.9718536138534546
+    },
+    {
+     "word": " you",
+     "start": 23.92,
+     "end": 24.12,
+     "probability": 0.9979287385940552
+    },
+    {
+     "word": " want",
+     "start": 24.12,
+     "end": 24.44,
+     "probability": 0.99528568983078
+    },
+    {
+     "word": " detail",
+     "start": 24.44,
+     "end": 24.82,
+     "probability": 0.9695555567741394
+    },
+    {
+     "word": " that",
+     "start": 24.82,
+     "end": 25.02,
+     "probability": 0.9975134134292603
+    },
+    {
+     "word": " just",
+     "start": 25.02,
+     "end": 25.26,
+     "probability": 0.9823309183120728
+    },
+    {
+     "word": " keeps",
+     "start": 25.26,
+     "end": 25.56,
+     "probability": 0.9948150515556335
+    },
+    {
+     "word": " going,",
+     "start": 25.56,
+     "end": 26.04,
+     "probability": 0.9972447156906128
+    },
+    {
+     "word": " like",
+     "start": 26.38,
+     "end": 26.64,
+     "probability": 0.9972014427185059
+    },
+    {
+     "word": " this.",
+     "start": 26.64,
+     "end": 27.0,
+     "probability": 0.9983466863632202
+    },
+    {
+     "word": " You'd",
+     "start": 28.16,
+     "end": 28.4,
+     "probability": 0.8945578634738922
+    },
+    {
+     "word": " run",
+     "start": 28.4,
+     "end": 28.52,
+     "probability": 0.9994871616363525
+    },
+    {
+     "word": " out",
+     "start": 28.52,
+     "end": 28.68,
+     "probability": 0.9929688572883606
+    },
+    {
+     "word": " of",
+     "start": 28.68,
+     "end": 28.82,
+     "probability": 0.9937887787818909
+    },
+    {
+     "word": " triangles",
+     "start": 28.82,
+     "end": 29.22,
+     "probability": 0.9972713589668274
+    },
+    {
+     "word": " way",
+     "start": 29.22,
+     "end": 29.84,
+     "probability": 0.7519174218177795
+    },
+    {
+     "word": " before",
+     "start": 29.84,
+     "end": 30.32,
+     "probability": 0.9931548833847046
+    },
+    {
+     "word": " you",
+     "start": 30.32,
+     "end": 30.5,
+     "probability": 0.9974870681762695
+    },
+    {
+     "word": " run",
+     "start": 30.5,
+     "end": 30.64,
+     "probability": 0.5731006860733032
+    },
+    {
+     "word": " out",
+     "start": 30.64,
+     "end": 30.8,
+     "probability": 0.9961659908294678
+    },
+    {
+     "word": " of",
+     "start": 30.8,
+     "end": 30.96,
+     "probability": 0.9880900382995605
+    },
+    {
+     "word": " fractal.",
+     "start": 30.96,
+     "end": 31.38,
+     "probability": 0.9872026443481445
+    }
+   ]
+  }
+ ],
+ "language": "en"
+}

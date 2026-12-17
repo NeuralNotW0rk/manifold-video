@@ -1,0 +1,468 @@
+{
+ "text": " Also, you need to be able to walk on all of this. Physics wants triangles, so the game builds a small mesh around the player, just enough to stand on and then rebuilds it as you move. It turns out the triangles also help with the drawing. The plain ground as a mesh cuts about a quarter of the work.",
+ "segments": [
+  {
+   "id": 0,
+   "seek": 0,
+   "start": 3.6999999999999993,
+   "end": 14.46,
+   "text": " Also, you need to be able to walk on all of this. Physics wants triangles, so the game builds a small mesh around the player, just enough to stand on and then rebuilds it as you move.",
+   "tokens": [
+    50363,
+    4418,
+    11,
+    345,
+    761,
+    284,
+    307,
+    1498,
+    284,
+    2513,
+    319,
+    477,
+    286,
+    428,
+    13,
+    23123,
+    3382,
+    44360,
+    11,
+    523,
+    262,
+    983,
+    12188,
+    257,
+    1402,
+    19609,
+    1088,
+    262,
+    2137,
+    11,
+    655,
+    1576,
+    284,
+    1302,
+    319,
+    290,
+    788,
+    17884,
+    82,
+    340,
+    355,
+    345,
+    1445,
+    13,
+    51063
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.14506226369779404,
+   "compression_ratio": 1.549222797927461,
+   "no_speech_prob": 0.008445424027740955,
+   "words": [
+    {
+     "word": " Also,",
+     "start": 3.6999999999999993,
+     "end": 4.18,
+     "probability": 0.9113830327987671
+    },
+    {
+     "word": " you",
+     "start": 4.48,
+     "end": 4.78,
+     "probability": 0.9911467432975769
+    },
+    {
+     "word": " need",
+     "start": 4.78,
+     "end": 4.92,
+     "probability": 0.9807419776916504
+    },
+    {
+     "word": " to",
+     "start": 4.92,
+     "end": 5.0,
+     "probability": 0.9984827637672424
+    },
+    {
+     "word": " be",
+     "start": 5.0,
+     "end": 5.1,
+     "probability": 0.9787722826004028
+    },
+    {
+     "word": " able",
+     "start": 5.1,
+     "end": 5.2,
+     "probability": 0.99561607837677
+    },
+    {
+     "word": " to",
+     "start": 5.2,
+     "end": 5.36,
+     "probability": 0.994857668876648
+    },
+    {
+     "word": " walk",
+     "start": 5.36,
+     "end": 5.54,
+     "probability": 0.9948742985725403
+    },
+    {
+     "word": " on",
+     "start": 5.54,
+     "end": 5.76,
+     "probability": 0.9715667366981506
+    },
+    {
+     "word": " all",
+     "start": 5.76,
+     "end": 5.9,
+     "probability": 0.9867918491363525
+    },
+    {
+     "word": " of",
+     "start": 5.9,
+     "end": 6.04,
+     "probability": 0.957852840423584
+    },
+    {
+     "word": " this.",
+     "start": 6.04,
+     "end": 6.3,
+     "probability": 0.9843213558197021
+    },
+    {
+     "word": " Physics",
+     "start": 7.1,
+     "end": 7.36,
+     "probability": 0.8759304285049438
+    },
+    {
+     "word": " wants",
+     "start": 7.36,
+     "end": 7.8,
+     "probability": 0.9672347903251648
+    },
+    {
+     "word": " triangles,",
+     "start": 7.8,
+     "end": 8.36,
+     "probability": 0.9587785005569458
+    },
+    {
+     "word": " so",
+     "start": 8.68,
+     "end": 8.92,
+     "probability": 0.9950590133666992
+    },
+    {
+     "word": " the",
+     "start": 8.92,
+     "end": 9.04,
+     "probability": 0.994529664516449
+    },
+    {
+     "word": " game",
+     "start": 9.04,
+     "end": 9.2,
+     "probability": 0.9961678385734558
+    },
+    {
+     "word": " builds",
+     "start": 9.2,
+     "end": 9.56,
+     "probability": 0.9753784537315369
+    },
+    {
+     "word": " a",
+     "start": 9.56,
+     "end": 9.78,
+     "probability": 0.993081271648407
+    },
+    {
+     "word": " small",
+     "start": 9.78,
+     "end": 10.06,
+     "probability": 0.9831885695457458
+    },
+    {
+     "word": " mesh",
+     "start": 10.06,
+     "end": 10.34,
+     "probability": 0.9898808002471924
+    },
+    {
+     "word": " around",
+     "start": 10.34,
+     "end": 10.66,
+     "probability": 0.9962689876556396
+    },
+    {
+     "word": " the",
+     "start": 10.66,
+     "end": 10.82,
+     "probability": 0.9862573742866516
+    },
+    {
+     "word": " player,",
+     "start": 10.82,
+     "end": 11.1,
+     "probability": 0.9978019595146179
+    },
+    {
+     "word": " just",
+     "start": 11.62,
+     "end": 11.84,
+     "probability": 0.9788551926612854
+    },
+    {
+     "word": " enough",
+     "start": 11.84,
+     "end": 12.06,
+     "probability": 0.9986448884010315
+    },
+    {
+     "word": " to",
+     "start": 12.06,
+     "end": 12.26,
+     "probability": 0.9972707629203796
+    },
+    {
+     "word": " stand",
+     "start": 12.26,
+     "end": 12.5,
+     "probability": 0.9898179173469543
+    },
+    {
+     "word": " on",
+     "start": 12.5,
+     "end": 12.78,
+     "probability": 0.9924569129943848
+    },
+    {
+     "word": " and",
+     "start": 12.78,
+     "end": 13.08,
+     "probability": 0.8178067207336426
+    },
+    {
+     "word": " then",
+     "start": 13.08,
+     "end": 13.28,
+     "probability": 0.8414665460586548
+    },
+    {
+     "word": " rebuilds",
+     "start": 13.28,
+     "end": 13.9,
+     "probability": 0.9300147891044617
+    },
+    {
+     "word": " it",
+     "start": 13.9,
+     "end": 13.92,
+     "probability": 0.9873360991477966
+    },
+    {
+     "word": " as",
+     "start": 13.92,
+     "end": 14.1,
+     "probability": 0.994681179523468
+    },
+    {
+     "word": " you",
+     "start": 14.1,
+     "end": 14.24,
+     "probability": 0.9973589777946472
+    },
+    {
+     "word": " move.",
+     "start": 14.24,
+     "end": 14.46,
+     "probability": 0.999497652053833
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "seek": 0,
+   "start": 15.94,
+   "end": 22.92,
+   "text": " It turns out the triangles also help with the drawing. The plain ground as a mesh cuts about a quarter of the work.",
+   "tokens": [
+    51063,
+    632,
+    4962,
+    503,
+    262,
+    44360,
+    635,
+    1037,
+    351,
+    262,
+    8263,
+    13,
+    383,
+    8631,
+    2323,
+    355,
+    257,
+    19609,
+    6630,
+    546,
+    257,
+    3860,
+    286,
+    262,
+    670,
+    13,
+    51563
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.14506226369779404,
+   "compression_ratio": 1.549222797927461,
+   "no_speech_prob": 0.008445424027740955,
+   "words": [
+    {
+     "word": " It",
+     "start": 15.94,
+     "end": 16.12,
+     "probability": 0.8819131255149841
+    },
+    {
+     "word": " turns",
+     "start": 16.12,
+     "end": 16.26,
+     "probability": 0.9990637898445129
+    },
+    {
+     "word": " out",
+     "start": 16.26,
+     "end": 16.46,
+     "probability": 0.9952436089515686
+    },
+    {
+     "word": " the",
+     "start": 16.46,
+     "end": 16.68,
+     "probability": 0.7908535599708557
+    },
+    {
+     "word": " triangles",
+     "start": 16.68,
+     "end": 16.98,
+     "probability": 0.9954944849014282
+    },
+    {
+     "word": " also",
+     "start": 16.98,
+     "end": 17.26,
+     "probability": 0.9781404733657837
+    },
+    {
+     "word": " help",
+     "start": 17.26,
+     "end": 17.48,
+     "probability": 0.9873858690261841
+    },
+    {
+     "word": " with",
+     "start": 17.48,
+     "end": 17.66,
+     "probability": 0.993732750415802
+    },
+    {
+     "word": " the",
+     "start": 17.66,
+     "end": 17.76,
+     "probability": 0.6654633283615112
+    },
+    {
+     "word": " drawing.",
+     "start": 17.76,
+     "end": 18.04,
+     "probability": 0.9989292025566101
+    },
+    {
+     "word": " The",
+     "start": 18.9,
+     "end": 19.2,
+     "probability": 0.9933435916900635
+    },
+    {
+     "word": " plain",
+     "start": 19.2,
+     "end": 19.6,
+     "probability": 0.8816826939582825
+    },
+    {
+     "word": " ground",
+     "start": 19.6,
+     "end": 19.94,
+     "probability": 0.9892266988754272
+    },
+    {
+     "word": " as",
+     "start": 19.94,
+     "end": 20.18,
+     "probability": 0.9761659502983093
+    },
+    {
+     "word": " a",
+     "start": 20.18,
+     "end": 20.34,
+     "probability": 0.9795174598693848
+    },
+    {
+     "word": " mesh",
+     "start": 20.34,
+     "end": 20.68,
+     "probability": 0.996815025806427
+    },
+    {
+     "word": " cuts",
+     "start": 20.68,
+     "end": 20.98,
+     "probability": 0.9778539538383484
+    },
+    {
+     "word": " about",
+     "start": 20.98,
+     "end": 21.66,
+     "probability": 0.967026948928833
+    },
+    {
+     "word": " a",
+     "start": 21.66,
+     "end": 21.98,
+     "probability": 0.8751487731933594
+    },
+    {
+     "word": " quarter",
+     "start": 21.98,
+     "end": 22.22,
+     "probability": 0.984221339225769
+    },
+    {
+     "word": " of",
+     "start": 22.22,
+     "end": 22.52,
+     "probability": 0.9969550371170044
+    },
+    {
+     "word": " the",
+     "start": 22.52,
+     "end": 22.68,
+     "probability": 0.996850311756134
+    },
+    {
+     "word": " work.",
+     "start": 22.68,
+     "end": 22.92,
+     "probability": 0.9984523057937622
+    }
+   ]
+  }
+ ],
+ "language": "en"
+}

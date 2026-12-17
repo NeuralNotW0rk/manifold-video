@@ -1,0 +1,235 @@
+{
+ "text": " So that's my project. I call it Manifold. I'll keep working on it and I guess I'll make a game at some point. Thanks for coming to my video.",
+ "segments": [
+  {
+   "id": 0,
+   "seek": 0,
+   "start": 1.620000000000004,
+   "end": 18.12,
+   "text": " So that's my project. I call it Manifold. I'll keep working on it and I guess I'll make a game at some point. Thanks for coming to my video.",
+   "tokens": [
+    50363,
+    1406,
+    326,
+    338,
+    616,
+    1628,
+    13,
+    314,
+    869,
+    340,
+    1869,
+    361,
+    727,
+    13,
+    314,
+    1183,
+    1394,
+    1762,
+    319,
+    340,
+    290,
+    314,
+    4724,
+    314,
+    1183,
+    787,
+    257,
+    983,
+    379,
+    617,
+    966,
+    13,
+    6930,
+    329,
+    2406,
+    284,
+    616,
+    2008,
+    13,
+    51363
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.20981925871314072,
+   "compression_ratio": 1.2173913043478262,
+   "no_speech_prob": 0.054897237569093704,
+   "words": [
+    {
+     "word": " So",
+     "start": 1.620000000000004,
+     "end": 2.220000000000002,
+     "probability": 0.7551072239875793
+    },
+    {
+     "word": " that's",
+     "start": 2.220000000000002,
+     "end": 2.82,
+     "probability": 0.7521268427371979
+    },
+    {
+     "word": " my",
+     "start": 2.82,
+     "end": 2.98,
+     "probability": 0.9974023103713989
+    },
+    {
+     "word": " project.",
+     "start": 2.98,
+     "end": 3.42,
+     "probability": 0.9944745898246765
+    },
+    {
+     "word": " I",
+     "start": 5.22,
+     "end": 5.38,
+     "probability": 0.9912964105606079
+    },
+    {
+     "word": " call",
+     "start": 5.38,
+     "end": 5.52,
+     "probability": 0.9732840657234192
+    },
+    {
+     "word": " it",
+     "start": 5.52,
+     "end": 5.68,
+     "probability": 0.9975201487541199
+    },
+    {
+     "word": " Manifold.",
+     "start": 5.68,
+     "end": 6.2,
+     "probability": 0.7194150686264038
+    },
+    {
+     "word": " I'll",
+     "start": 10.48,
+     "end": 10.82,
+     "probability": 0.9873115718364716
+    },
+    {
+     "word": " keep",
+     "start": 10.82,
+     "end": 11.0,
+     "probability": 0.9970081448554993
+    },
+    {
+     "word": " working",
+     "start": 11.0,
+     "end": 11.32,
+     "probability": 0.999265730381012
+    },
+    {
+     "word": " on",
+     "start": 11.32,
+     "end": 11.62,
+     "probability": 0.9983670115470886
+    },
+    {
+     "word": " it",
+     "start": 11.62,
+     "end": 11.98,
+     "probability": 0.9975218176841736
+    },
+    {
+     "word": " and",
+     "start": 11.98,
+     "end": 12.52,
+     "probability": 0.2680318355560303
+    },
+    {
+     "word": " I",
+     "start": 12.52,
+     "end": 12.62,
+     "probability": 0.9743180871009827
+    },
+    {
+     "word": " guess",
+     "start": 12.62,
+     "end": 12.72,
+     "probability": 0.9844376444816589
+    },
+    {
+     "word": " I'll",
+     "start": 12.72,
+     "end": 13.02,
+     "probability": 0.9828265905380249
+    },
+    {
+     "word": " make",
+     "start": 13.02,
+     "end": 13.28,
+     "probability": 0.9966471791267395
+    },
+    {
+     "word": " a",
+     "start": 13.28,
+     "end": 13.42,
+     "probability": 0.9307391047477722
+    },
+    {
+     "word": " game",
+     "start": 13.42,
+     "end": 13.6,
+     "probability": 0.9963692426681519
+    },
+    {
+     "word": " at",
+     "start": 13.6,
+     "end": 13.78,
+     "probability": 0.9912521243095398
+    },
+    {
+     "word": " some",
+     "start": 13.78,
+     "end": 14.0,
+     "probability": 0.9988570213317871
+    },
+    {
+     "word": " point.",
+     "start": 14.0,
+     "end": 14.42,
+     "probability": 0.9992204904556274
+    },
+    {
+     "word": " Thanks",
+     "start": 16.54,
+     "end": 17.14,
+     "probability": 0.9898089170455933
+    },
+    {
+     "word": " for",
+     "start": 17.14,
+     "end": 17.3,
+     "probability": 0.9959130883216858
+    },
+    {
+     "word": " coming",
+     "start": 17.3,
+     "end": 17.44,
+     "probability": 0.9995539784431458
+    },
+    {
+     "word": " to",
+     "start": 17.44,
+     "end": 17.64,
+     "probability": 0.9970694184303284
+    },
+    {
+     "word": " my",
+     "start": 17.64,
+     "end": 17.78,
+     "probability": 0.9986658096313477
+    },
+    {
+     "word": " video.",
+     "start": 17.78,
+     "end": 18.12,
+     "probability": 0.99661785364151
+    }
+   ]
+  }
+ ],
+ "language": "en"
+}
