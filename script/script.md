@@ -15,7 +15,7 @@ from the current renders.
 | 5 | 2021 prototype to an engine-agnostic core | 0:28 | EngineCore, 16 s | Prototype footage, ~10 s (recut from LatentSpaceAnimation demo0) |
 | 6 | The blending pitfall | 0:34 | Blending, 26 s | Godot blend seam before/after, ~8-10 s: one path rendered with region_levels 0 (smooth) and 3 (sliced), normal and step-count views |
 | 7 | Realistic terrain | 0:44 | CubeSphere, 6 s (under "my prototype had a neural network", leading into the GAN tiles); erosion time-lapse, 13 s; RiversJulia, 18 s | GAN tiles, ~10 s (recut from demo0) |
-| 8 | Meshing for physics; hybrid rendering | 0:29 | SurfaceNets, 20 s | Godot digging with the collision mesh visible, ~6-8 s; hybrid rendering comparison (depth mesh vs plain raymarching, frame time on screen), ~6-8 s |
+| 8 | Meshing for physics; hybrid rendering | 0:29 | SurfaceNets, 20 s; hybrid_mesh / hybrid_march, 8 s each (Godot, same path with and without the planet mesh; GPU ms per frame in their meta files: about 26 vs 33 ms median, 20-24% saved) | Godot digging with the collision mesh visible, ~6-8 s; frame-time overlay for the hybrid pair, in the edit |
 | 9 | Close | 0:08 | | Planet from orbit, ~8 s (check footage/godot/test_orbit.mp4) |
 
 ## Narration
@@ -34,6 +34,6 @@ from the current renders.
 
 **[7]** Then there's making terrain feel real. My prototype had a neural network, a GAN, dream up terrain tiles. It looked neat, but it was imitating erosion without doing any of the physics. So this time I went the other way and simulated it. Rain falls and carves out valleys. That's slow, but it gives me a solid baseline to experiment from. Maybe AI diffusion models can speed it up. Or maybe fractals again. Put a simple Julia set next to a river network, and look at that winding branching that repeats at every scale. I wouldn't be surprised if fractals turn out to be part of the answer for real-time terrain.
 
-**[8]** Of course, you need to be able to walk on all this, and physics engines don't understand math functions. They want triangles. So around the player, the game builds a small mesh on the fly, just enough to stand on, and rebuilds it as you dig. It turns out triangles help with drawing too: rendering the plain ground as a mesh and saving raymarching for the fancy stuff roughly halves the work.
+**[8]** Of course, you need to be able to walk on all this, and physics engines don't understand math functions. They want triangles. So around the player, the game builds a small mesh on the fly, just enough to stand on, and rebuilds it as you dig. It turns out triangles help with drawing too: rendering the plain ground as a mesh, and saving raymarching for the fancy stuff, cuts about a quarter of the work.
 
 **[9]** So that's Manifold: worlds built from math, shaped by simulation, and drawn by whichever engine you like. Thanks for watching.

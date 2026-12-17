@@ -15,7 +15,9 @@ extends Node
 ## Rendering (record = false): hold the first view until erosion and its detail
 ## have settled, then pre_roll, the path, post_roll, and quit. The frame the
 ## pre-roll started on is written to the meta file, so shoot.py can trim the
-## settling off.
+## settling off. It also lists the GPU time of every frame from the pre-roll
+## on (gpu_ms), as Godot measures it: real timings even though Movie Maker
+## doesn't run in real time.
 ##
 ## Recording (record = true): fly as usual. K adds the current view as a key
 ## (4 s after the last one) and saves the shot; Backspace removes the last key;
@@ -34,6 +36,7 @@ var _frame := 0
 var _still := 0
 var _t := 0.0
 var _start_frame := -1
+var _gpu_ms: Array = []
 
 
 func _ready() -> void:
@@ -49,6 +52,7 @@ func _ready() -> void:
 	if shot.has("render_scale"):
 		get_viewport().scaling_3d_scale = float(shot.render_scale)
 	_load_keys()
+	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
 	if record:
 		_state = "free"
 		print("RECORD %s: K adds a key, Backspace removes the last, Enter previews (%d keys)"
@@ -75,6 +79,9 @@ func _load_keys() -> void:
 
 func _process(delta: float) -> void:
 	_frame += 1
+	if _start_frame >= 0:
+		_gpu_ms.append(snappedf(RenderingServer.viewport_get_measured_render_time_gpu(
+			get_viewport().get_viewport_rid()), 0.01))
 	match _state:
 		"settling":
 			_place(0.0)
@@ -117,7 +124,7 @@ func _finish() -> void:
 	if meta_path != "":
 		var f := FileAccess.open(meta_path, FileAccess.WRITE)
 		f.store_string(JSON.stringify({"start_frame": _start_frame, "frames": _frame,
-			"fps": Engine.get_physics_ticks_per_second()}))
+			"fps": Engine.get_physics_ticks_per_second(), "gpu_ms": _gpu_ms}))
 		f.close()
 	get_tree().quit()
 
