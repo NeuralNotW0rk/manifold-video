@@ -8,15 +8,15 @@ from the current renders.
 
 | # | Segment | ~Time | Built | Still to capture or make |
 |---|---|---|---|---|
-| 1 | Hook | 0:12 | | Godot fly-through, ~15 s: in to the planet, hills and canyons, end on the giant fractal |
-| 2 | Inspirations; triangles vs infinite detail | 0:30 | | Minecraft, No Man's Sky (2-3 s each, labelled, own gameplay); Godot zoom into the fractal, ~8 s |
+| 1 | Hook | 0:12 | hook, 22 s (Godot fly-through; best stretch 8-17 s, ends on empty sky) | |
+| 2 | Inspirations; triangles vs infinite detail | 0:30 | zoom, 9.5 s (Godot, 15 km down to a carved close-up) | Minecraft, No Man's Sky (2-3 s each, labelled, own gameplay) |
 | 3 | Raymarching | 0:27 | SphereTracing, 27 s | |
 | 4 | Folds into fractals | 0:24 | Folds, 26 s | Optional: Godot clip editing folds live |
 | 5 | 2021 prototype to an engine-agnostic core | 0:28 | EngineCore, 16 s | Prototype footage, ~10 s (recut from LatentSpaceAnimation demo0) |
 | 6 | The blending pitfall | 0:34 | Blending, ~22 s; seam_hard / seam_smooth, 7 s each (Godot, same push with a hard border and a 100 m smooth band: about 25 vs 79 ms per frame) | |
 | 7 | Realistic terrain | 0:44 | CubeSphere, 6 s (under "my prototype had a neural network", leading into the GAN tiles); erosion time-lapse, 13 s; RiversJulia, 18 s | GAN tiles, ~10 s (recut from demo0) |
-| 8 | Meshing for physics; hybrid rendering | 0:29 | SurfaceNets, 20 s; hybrid_mesh / hybrid_march, 8 s each (Godot, same path with and without the planet mesh; GPU ms per frame in their meta files: about 26 vs 33 ms median, 20-24% saved) | Godot digging with the collision mesh visible, ~6-8 s; frame-time overlay for the hybrid pair, in the edit |
-| 9 | Close | 0:08 | | Planet from orbit, ~8 s (check footage/godot/test_orbit.mp4) |
+| 8 | Meshing for physics; hybrid rendering | 0:29 | SurfaceNets, 20 s; hybrid_mesh / hybrid_march, 8 s each (Godot, same path with and without the planet mesh; GPU ms per frame in their meta files: about 26 vs 33 ms median, 20-24% saved) | Frame-time overlay for the hybrid pair, in the edit (digging footage skipped: not a priority) |
+| 9 | Close | 0:08 | orbit, 11 s (Godot pull-back, sunlit side) | |
 
 ## Narration
 
@@ -34,6 +34,6 @@ from the current renders.
 
 **[7]** Then there's making terrain feel real. My prototype had a neural network, a GAN, dream up terrain tiles. It looked neat, but it was imitating erosion without doing any of the physics. So this time I went the other way and simulated it. Rain falls and carves out valleys. That's slow, but it gives me a solid baseline to experiment from. Maybe AI diffusion models can speed it up. Or maybe fractals again. Put a simple Julia set next to a river network, and look at that winding branching that repeats at every scale. I wouldn't be surprised if fractals turn out to be part of the answer for real-time terrain.
 
-**[8]** Of course, you need to be able to walk on all this, and physics engines don't understand math functions. They want triangles. So around the player, the game builds a small mesh on the fly, just enough to stand on, and rebuilds it as you dig. It turns out triangles help with drawing too: rendering the plain ground as a mesh, and saving raymarching for the fancy stuff, cuts about a quarter of the work.
+**[8]** Of course, you need to be able to walk on all this, and physics engines don't understand math functions. They want triangles. So around the player, the game builds a small mesh on the fly, just enough to stand on, and rebuilds it as you move. It turns out triangles help with drawing too: rendering the plain ground as a mesh, and saving raymarching for the fancy stuff, cuts about a quarter of the work.
 
 **[9]** So that's Manifold: worlds built from math, shaped by simulation, and drawn by whichever engine you like. Thanks for watching.
