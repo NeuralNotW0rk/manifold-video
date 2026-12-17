@@ -1,0 +1,23 @@
+{
+  "pre_roll": 0.5,
+  "post_roll": 0.5,
+  "wait_detail": false,
+  "settle_timeout": 20,
+  "fractal": {
+    "region_transition": 100.0
+  },
+  "args": [
+    "--shader",
+    "region_levels=0"
+  ],
+  "keys": [
+    {
+      "t": 0,
+      "camera": "3574.545,3189.939,-2424.789,-0.51748,0.23184,0.82369"
+    },
+    {
+      "t": 6,
+      "camera": "3465.874,3238.625,-2251.815,-0.51748,0.23184,0.82369"
+    }
+  ]
+}

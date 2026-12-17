@@ -6,6 +6,7 @@ extends Node
 ##   {"scene": "res://demo.tscn",        optional, the default
 ##    "args": ["--world", "-3"],          optional, passed to the player as user args
 ##    "fov": 70, "render_scale": 1.0,     optional
+##    "fractal": {"region_transition": 100},  optional, set on the world's fractal
 ##    "pre_roll": 1.0, "post_roll": 1.0,  seconds held on the first and last view
 ##    "ease_ends": true,                  start and stop gently (else keep moving)
 ##    "keys": [{"t": 0, "camera": "x,y,z,dx,dy,dz"},
@@ -49,6 +50,9 @@ func _ready() -> void:
 		hud.process_mode = Node.PROCESS_MODE_DISABLED # also stops its idle reset
 	if shot.has("fov"):
 		_player.get_node("Camera3D").fov = float(shot.fov)
+	var fractal: Resource = _world.fractal
+	for key in shot.get("fractal", {}):
+		fractal.set(key, shot.fractal[key])
 	if shot.has("render_scale"):
 		get_viewport().scaling_3d_scale = float(shot.render_scale)
 	_load_keys()

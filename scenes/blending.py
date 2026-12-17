@@ -3,7 +3,8 @@
 The planet melts into the fractal through a blend band. It looks fine, but in
 the band the field's "how far is the nearest surface?" answer overstates the
 distance, so a ray that trusts it jumps through a wall; a ray that plays safe
-takes tiny steps; blending in fixed slices with sharp joins fixes both.
+takes tiny steps, about 2.4x a hard border's. (Blending in fixed slices is left out:
+it doesn't look good enough to present as a fix.)
 
 Every circle and step comes from blend_world.py's real fields and marches.
 
@@ -25,7 +26,6 @@ LABEL = "#d8dee9"
 RAY = "#f2c14e"
 SAFE = "#5fb3b3"
 BAD = "#e06c75"
-GOOD = "#a3be8c"
 PLANET_RGB = color_to_rgb("#6b7f68")
 BG_RGB = color_to_rgb(BG)
 
@@ -59,10 +59,6 @@ class Canvas:
 
     def blended(self, width):
         w = bw.weight(self.X, width=width)
-        return self.world(self.mix(w), w)
-
-    def sliced(self):
-        w = bw.sliced_weight(self.X)
         return self.world(self.mix(w), w)
 
     def overlap(self, centre, radius):
@@ -187,7 +183,7 @@ class Blending(MovingCameraScene):
             tally.add(t)
             return FadeIn(t, shift=0.1 * LEFT)
 
-        self.play(tally_line(f"trust it: {len(radii)} steps, through a wall", BAD), run_time=0.6)
+        self.play(tally_line("trust it: through a wall", BAD), run_time=0.6)
         self.wait(0.4)
         self.play(*[FadeOut(m) for m in trust], run_time=0.6)
 
@@ -195,19 +191,10 @@ class Blending(MovingCameraScene):
         L = bw.lipschitz(bw.blended)
         n_safe = self.crawl(bw.blended, dict(step_scale=1 / L), run_time=3.0)
         self.play(tally_line(f"play it safe: {n_safe} steps", SAFE), run_time=0.6)
+        # The same ray with a hard border, no band: what the blend costs.
+        n_hard = len(bw.march(lambda x, y: bw.blended(x, y, width=1e-3), self.O, self.DIR)[1])
+        self.play(tally_line(f"no blend: {n_hard} steps", LABEL), run_time=0.6)
 
-        # 4. Blend in steps: fixed mixes per slice, sharp joins, rays stop at each join.
-        edges = bw.slice_edges()
-        joins = VGroup(*[DashedLine([x, -4, 0], [x, 4, 0], color=LABEL, stroke_width=1.5,
-                                    dash_length=0.08).set_opacity(0.6) for x in edges])
-        stepped = image(sharp.sliced())
-        self.add(stepped)
-        self.bring_to_back(stepped)
-        new_label = Text("blend in steps", font_size=int(24 * k), color=LABEL).move_to(band_label)
-        self.play(FadeOut(self.last_crawl), FadeOut(crisp), Create(joins),
-                  Transform(band_label, new_label), run_time=1.2)
-        n_sliced = self.crawl(bw.sliced, dict(walls=edges), run_time=2.0, colour=GOOD)
-        self.play(tally_line(f"in steps: {n_sliced} steps", GOOD), run_time=0.6)
         self.wait(2.0)
 
     def crawl(self, field, kw, run_time, colour=SAFE):
