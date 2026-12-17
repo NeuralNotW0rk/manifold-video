@@ -2,8 +2,8 @@
 
 Audience: general public. Tone: casual, own voice. Target 3:45-4:00 (~560 words).
 
-Timings are the narration below at a casual 150 words a minute (589 words, ~3:55
-in all); the visuals fill each segment to its narration. Built clip lengths are
+Timings are the narration below at a casual 150 words a minute (554 words, ~3:42
+in all; about 4:36 at a slower 120); the visuals fill each segment to its narration. Built clip lengths are
 from the current renders.
 
 | # | Segment | ~Time | Built | Still to capture or make |
@@ -20,20 +20,20 @@ from the current renders.
 
 ## Narration
 
-**[1]** *(music, flying in)* This is a planet about five kilometres across. The hills, the canyons, that giant fractal sticking out of it: none of it was modelled by hand. It's all math.
+**[1]** *(music, flying in)* So this is a planet. It's about ten kilometres across, and nothing here was built by hand. The hills, the valleys, that huge fractal thing... it's all coming out of math.
 
-**[2]** Games have been generating worlds for a long time. Minecraft builds endless worlds out of blocks. No Man's Sky, my biggest inspiration, generates whole galaxies of planets you can land on. But under the hood, both turn their worlds into triangles before drawing them, millions of tiny flat pieces. That works great until you want detail that goes all the way down, like this. You'd run out of triangles long before you ran out of fractal.
+**[2]** Games have been generating worlds for a long time. Minecraft makes endless worlds out of blocks, and No Man's Sky, which is honestly my biggest inspiration, generates whole planets you can fly down to. But both of them turn everything into triangles before they draw it. And that's fine, until you want detail that just keeps going, like this. You'd run out of triangles way before you ran out of fractal.
 
-**[3]** So instead I use something called raymarching. For every pixel on screen, I send a ray out into the world. The whole world is one function that answers one question: how far am I from the nearest surface? If it says ten metres, I can safely jump ten metres. Ask again, jump again, until I hit something. No triangles, just one question asked a lot of times.
+**[3]** So I use something called raymarching instead. For every pixel, I send a ray out into the world. And the world is basically one function that answers one question: how far am I from the nearest surface? If the answer's ten metres, the ray can safely jump ten metres. Then it asks again, and jumps again, until it hits something.
 
-**[4]** And the fractals are surprisingly simple. Take space and fold it like paper: mirror it here, turn it inside out there, scale it up. Then do it again, and again. A handful of folds repeated a dozen times gives you *this*. Each fold is a building block, so I can mix and match them to get a completely different world.
+**[4]** The fractals themselves are surprisingly simple. You take space and fold it, kind of like paper. Mirror it here, turn it inside out there, scale it up, and then just repeat that a bunch of times. Each fold is like a building block, so I can swap them around and get a totally different shape.
 
-**[5]** This isn't my first attempt. In 2021 I built a prototype in Unreal using voxels, which are basically 3D pixels. It sort of worked, but it was locked into one engine and one plugin. This time I wrote my own core that doesn't care which engine draws it. The same math runs on the graphics card for visuals and on the processor for gameplay. Right now it lives in Godot.
+**[5]** This actually isn't my first try at this. Back in 2021 I made a prototype in Unreal, using voxels. It sort of worked, but it was stuck inside one engine and one plugin. So this time I wrote my own core that doesn't care what engine draws it. The same math runs on the graphics card for what you see, and on the processor for stuff like physics.
 
-**[6]** One lesson I learned the hard way was blending. I wanted the planet to melt smoothly into the fractal. If you just mix the two, it *looks* fine, but the "how far away" answer stops being honest. Trust it and rays punch through walls. Play it safe and they crawl, and those areas run three times as slow. For now I just pay that price, because nothing cheaper I've tried looks as good.
+**[6]** One thing I learned the hard way was blending. I wanted the planet to kind of melt into the fractal. And if you just mix the two together, it looks fine, but that "how far away" answer stops being honest. If you trust it, rays go straight through walls. If you play it safe, they crawl, and those spots end up about three times slower. For now I'm just paying that price, because nothing cheaper I've tried looks as good.
 
-**[7]** Then there's making terrain feel real. My prototype had a neural network, a GAN, dream up terrain tiles. It looked neat, but it was imitating erosion without doing any of the physics. So this time I went the other way and simulated it. Rain falls and carves out valleys. That's slow, but it gives me a solid baseline to experiment from. Maybe AI diffusion models can speed it up. Or maybe fractals again. Put a simple Julia set next to a river network, and look at that winding branching that repeats at every scale. I wouldn't be surprised if fractals turn out to be part of the answer for real-time terrain.
+**[7]** Then there's making the terrain feel real. My prototype used a neural network, a GAN, to dream up terrain tiles. It looked kind of neat, but it was really just imitating erosion without any of the actual physics. So this time I went the other way and actually simulated it. Rain falls and carves out valleys. It's slow, but it's real. To make it faster, maybe fractals again. If you put a Julia set next to a river network, you get the same winding, branching thing at every scale. I wouldn't be surprised if fractals end up being part of the answer.
 
-**[8]** Of course, you need to be able to walk on all this, and physics engines don't understand math functions. They want triangles. So around the player, the game builds a small mesh on the fly, just enough to stand on, and rebuilds it as you move. It turns out triangles help with drawing too: rendering the plain ground as a mesh, and saving raymarching for the fancy stuff, cuts about a quarter of the work.
+**[8]** And you need to be able to walk on all this. Physics wants triangles. So the game builds a small mesh around the player, just enough to stand on, and rebuilds it as you move. And it turns out triangles help with drawing too. If I draw the plain ground as a mesh and save raymarching for the fancy stuff, that cuts about a quarter of the work.
 
-**[9]** So that's Manifold: worlds built from math, shaped by simulation, and drawn by whichever engine you like. Thanks for watching.
+**[9]** So that's Manifold. Worlds built out of math, shaped by simulation, and drawn by whatever engine you want. Thanks for watching.
