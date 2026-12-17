@@ -1,21 +1,21 @@
 # Manifold: video script (draft 1)
 
-Audience: general public. Tone: casual, own voice. Target 3:45-4:00 (~560 words).
+Audience: general public. Tone: casual, own voice. Target 3:45-4:00 (~480 words at a slow pace).
 
-Timings are the narration below at a casual 150 words a minute (554 words, ~3:42
-in all; about 4:36 at a slower 120); the visuals fill each segment to its narration. Built clip lengths are
+Timings are the narration below at a casual 150 words a minute (490 words, ~3:16
+in all; about 4:04 at a slower 120); the visuals fill each segment to its narration. Built clip lengths are
 from the current renders.
 
 | # | Segment | ~Time | Built | Still to capture or make |
 |---|---|---|---|---|
 | 1 | Hook | 0:12 | hook, 22 s (Godot fly-through; best stretch 8-17 s, ends on empty sky) | |
-| 2 | Inspirations; triangles vs infinite detail | 0:30 | zoom, 9.5 s (Godot, 15 km down to a carved close-up) | Minecraft, No Man's Sky (2-3 s each, labelled, own gameplay) |
-| 3 | Raymarching | 0:27 | SphereTracing, 27 s | |
-| 4 | Folds into fractals | 0:24 | Folds, 26 s | Optional: Godot clip editing folds live |
-| 5 | 2021 prototype to an engine-agnostic core | 0:28 | EngineCore, 16 s | Prototype footage, ~10 s (recut from LatentSpaceAnimation demo0) |
-| 6 | The blending pitfall | 0:34 | Blending, ~22 s; seam_hard / seam_smooth, 7 s each (Godot, same push with a hard border and a 100 m smooth band: about 25 vs 79 ms per frame) | |
-| 7 | Realistic terrain | 0:44 | CubeSphere, 6 s (under "my prototype had a neural network", leading into the GAN tiles); erosion time-lapse, 13 s; RiversJulia, 18 s | GAN tiles, ~10 s (recut from demo0) |
-| 8 | Meshing for physics; hybrid rendering | 0:29 | SurfaceNets, 20 s; hybrid_mesh / hybrid_march, 8 s each (Godot, same path with and without the planet mesh; GPU ms per frame in their meta files: about 26 vs 33 ms median, 20-24% saved) | Frame-time overlay for the hybrid pair, in the edit (digging footage skipped: not a priority) |
+| 2 | Inspirations; triangles vs infinite detail | 0:28 | zoom, 9.5 s (Godot, 15 km down to a carved close-up) | Minecraft, No Man's Sky (2-3 s each, labelled, own gameplay) |
+| 3 | Raymarching | 0:24 | SphereTracing, 27 s | |
+| 4 | Folds into fractals | 0:22 | Folds, 26 s | Optional: Godot clip editing folds live |
+| 5 | 2021 prototype to an engine-agnostic core | 0:25 | EngineCore, 16 s | Prototype footage, ~10 s (recut from LatentSpaceAnimation demo0) |
+| 6 | The blending pitfall | 0:24 | Blending, ~22 s; seam_hard / seam_smooth, 7 s each (Godot, same push with a hard border and a 100 m smooth band: about 25 vs 79 ms per frame) | |
+| 7 | Realistic terrain | 0:29 | CubeSphere, 6 s (under "my prototype had a neural network", leading into the GAN tiles); erosion time-lapse, 13 s; RiversJulia, 18 s | GAN tiles, ~10 s (recut from demo0) |
+| 8 | Meshing for physics; hybrid rendering | 0:22 | SurfaceNets, 20 s; hybrid_mesh / hybrid_march, 8 s each (Godot, same path with and without the planet mesh; GPU ms per frame in their meta files: about 26 vs 33 ms median, 20-24% saved) | Frame-time overlay for the hybrid pair, in the edit (digging footage skipped: not a priority) |
 | 9 | Close | 0:08 | orbit, 11 s (Godot pull-back, sunlit side) | |
 
 ## Narration
@@ -28,12 +28,12 @@ from the current renders.
 
 **[4]** The fractals themselves are surprisingly simple. You take space and fold it, kind of like paper. Mirror it here, turn it inside out there, scale it up, and then just repeat that a bunch of times. Each fold is like a building block, so I can swap them around and get a totally different shape.
 
-**[5]** This actually isn't my first try at this. Back in 2021 I made a prototype in Unreal, using voxels. It sort of worked, but it was stuck inside one engine and one plugin. So this time I wrote my own core that doesn't care what engine draws it. The same math runs on the graphics card for what you see, and on the processor for stuff like physics.
+**[5]** This isn't my first try. In 2021 I made a prototype in Unreal, using voxels. It sort of worked, but it was stuck inside one engine and one plugin. So this time I wrote my own core that doesn't care which engine draws it. The same math runs on the graphics card for what you see, and on the processor for physics.
 
-**[6]** One thing I learned the hard way was blending. I wanted the planet to kind of melt into the fractal. And if you just mix the two together, it looks fine, but that "how far away" answer stops being honest. If you trust it, rays go straight through walls. If you play it safe, they crawl, and those spots end up about three times slower. For now I'm just paying that price, because nothing cheaper I've tried looks as good.
+**[6]** Blending was harder than I expected. I wanted the planet to kind of melt into the fractal. If you just mix the two, it looks fine, but that "how far away" answer stops being honest. Trust it, and rays go straight through walls. Play it safe, and those spots get about three times slower. For now I just pay that price.
 
-**[7]** Then there's making the terrain feel real. My prototype used a neural network, a GAN, to dream up terrain tiles. It looked kind of neat, but it was really just imitating erosion without any of the actual physics. So this time I went the other way and actually simulated it. Rain falls and carves out valleys. It's slow, but it's real. To make it faster, maybe fractals again. If you put a Julia set next to a river network, you get the same winding, branching thing at every scale. I wouldn't be surprised if fractals end up being part of the answer.
+**[7]** Then there's making the terrain feel real. My prototype had a neural network, a GAN, dream up terrain tiles. It looked neat, but it was just imitating erosion. So this time I actually simulated it: rain falls and carves out valleys. It's slow, but it's real. To make it faster, maybe fractals again. Put a Julia set next to a river network, and you get the same winding, branching shapes at every scale.
 
-**[8]** And you need to be able to walk on all this. Physics wants triangles. So the game builds a small mesh around the player, just enough to stand on, and rebuilds it as you move. And it turns out triangles help with drawing too. If I draw the plain ground as a mesh and save raymarching for the fancy stuff, that cuts about a quarter of the work.
+**[8]** And you need to be able to walk on all this. Physics wants triangles. So the game builds a small mesh around the player, just enough to stand on, and rebuilds it as you move. Turns out triangles help with drawing too. Drawing the plain ground as a mesh cuts about a quarter of the work.
 
 **[9]** So that's Manifold. Worlds built out of math, shaped by simulation, and drawn by whatever engine you want. Thanks for watching.
